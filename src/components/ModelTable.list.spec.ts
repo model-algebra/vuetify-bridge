@@ -1,6 +1,7 @@
 import { fireEvent, render, screen, within } from '@testing-library/vue'
 import type { ModelLike } from '../schema'
 import ModelTable from './ModelTable.vue'
+import { ListTextsKey } from '../composables/useListTexts'
 
 const person: ModelLike = {
     metadata: { name: 'Person' },
@@ -98,6 +99,22 @@ describe('ModelTable of a model that declares sorting and filtering', () => {
     test('offers sort orders that are not columns', () => {
         renderTable()
         expect(screen.getByLabelText('Sort by')).toBeInTheDocument()
+    })
+
+    test('shows the texts it is given', async () => {
+        renderTable({ texts: { sortBy: 'Сортувати', clearFilters: 'Скинути фільтри', name: (n: string) => (n === 'prefix' ? 'починається з' : n) } })
+        expect(screen.getByLabelText('Сортувати')).toBeInTheDocument()
+        expect(screen.getByLabelText('Last name: починається з')).toBeInTheDocument()
+        await fireEvent.click(screen.getByLabelText('Adults'))
+        expect(screen.getByText('Скинути фільтри')).toBeInTheDocument()
+    })
+
+    test('shows the texts provided to the app, under those of the table', () => {
+        render(ModelTable, {
+            props: { model: person, items: people, locale: 'en-US', functions, predicates, texts: { clearFilters: 'Own' } },
+            global: { provide: { [ListTextsKey as symbol]: { sortBy: 'Упорядкувати', clearFilters: 'Provided' } } },
+        })
+        expect(screen.getByLabelText('Упорядкувати')).toBeInTheDocument()
     })
 
     test('hides the filter bar when asked to', () => {

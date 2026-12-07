@@ -1,4 +1,4 @@
-import { type ListFunctions, type ModelLike, type SortItem } from '../schema';
+import { type ListFunctions, type ListTexts, type ModelLike, type SortItem } from '../schema';
 type __VLS_Props = {
     model: ModelLike;
     items: Record<string, unknown>[];
@@ -17,6 +17,8 @@ type __VLS_Props = {
     predicates?: ListFunctions['predicates'];
     /** Show controls for filters and sort orders above the table, when the model has any (default: true). */
     filterBar?: boolean;
+    /** Texts of the filter bar, e.g. in another language; see ListTextsKey for all tables. */
+    texts?: Partial<ListTexts>;
 };
 type __VLS_ModelProps = {
     /** Values of the filters that are on, by filter name, e.g. { 'age.gte': 18, adults: true }. */

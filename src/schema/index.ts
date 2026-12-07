@@ -14,8 +14,8 @@ export { toResolver } from "./resolver";
 export type { ModelResolver, ModelsOption } from "./resolver";
 export {
     hasListOptions, listSortOptions, listFilterOptions, sortLabel, filterLabel, filterField, isFilterOn,
-    filterRows, sortRows, sortOptionOf, sortParameter, listQuery,
+    filterRows, sortRows, sortOptionOf, sortParameter, listQuery, defaultListTexts, resolveListTexts,
 } from "./list";
-export type { SortItem, ListFunctions } from "./list";
+export type { SortItem, ListFunctions, ListTexts } from "./list";
 export { formOptions, formOf, formField } from "./form";
 export type { ComponentLike, FieldFormOptions, ModelFormOptions, FormRowProps } from "./form";

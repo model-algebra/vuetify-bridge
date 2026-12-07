@@ -14,6 +14,7 @@ export { default as ModelTable } from './components/ModelTable.vue';
 export { default as ModelTableFilters } from './components/ModelTableFilters.vue';
 export { useFieldInput } from './composables/useFieldInput';
 export { useModels, ModelsKey } from './composables/useModels';
+export { useListTexts, ListTextsKey } from './composables/useListTexts';
 export { useFormFields } from './composables/useFormFields';
 export { FormComponentsKey, useFormComponents } from './composables/useFormComponents';
 export type { FormComponents } from './composables/useFormComponents';

@@ -4,14 +4,19 @@ import { computed } from 'vue'
 import type { FilterOption, SortOption } from 'model-algebra-common'
 import { VBtn, VCheckbox, VSelect } from 'vuetify/components'
 import ModelField from './fields/ModelField.vue'
-import { filterField, filterLabel, isFilterOn, sortLabel, type ModelLike, type SortItem } from '../schema'
+import { filterField, filterLabel, isFilterOn, sortLabel, type ListTexts, type ModelLike, type SortItem } from '../schema'
+import { useListTexts } from '../composables/useListTexts'
 
 const props = defineProps<{
     model: ModelLike
     filterOptions: FilterOption[]
     /** Sort orders to choose from, besides sorting by columns. */
     sortOptions: SortOption[]
+    /** Overrides of the texts, e.g. in another language; see ListTextsKey for all tables. */
+    texts?: Partial<ListTexts>
 }>()
+
+const texts = useListTexts(() => props.texts)
 
 const filters = defineModel<Record<string, unknown>>('filters', { required: true })
 const sort = defineModel<SortItem[]>('sort', { required: true })
@@ -29,7 +34,7 @@ function set(name: string, value: unknown) {
 
 // The chosen sort order, if the table is sorted by one of these
 const chosen = computed(() => props.sortOptions.find(option => option.key === sort.value[0]?.key))
-const sortItems = computed(() => props.sortOptions.map(option => ({ title: sortLabel(props.model, option), value: option.key })))
+const sortItems = computed(() => props.sortOptions.map(option => ({ title: sortLabel(props.model, option, texts.value), value: option.key })))
 
 function choose(key: string | null) {
     const option = props.sortOptions.find(o => o.key === key)
@@ -47,7 +52,7 @@ function reverse() {
         <ModelField
             v-for="option in valueOptions"
             :key="option.name"
-            :field="filterField(model, option)"
+            :field="filterField(model, option, texts)"
             :model-value="filters[option.name] ?? null"
             class="model-table-filter"
             density="compact"
@@ -59,7 +64,7 @@ function reverse() {
         <VCheckbox
             v-for="option in switchOptions"
             :key="option.name"
-            :label="filterLabel(model, option)"
+            :label="filterLabel(model, option, texts)"
             :model-value="filters[option.name] === true"
             class="flex-grow-0"
             density="compact"
@@ -70,7 +75,7 @@ function reverse() {
             <VSelect
                 :model-value="chosen?.key ?? null"
                 :items="sortItems"
-                label="Sort by"
+                :label="texts.sortBy"
                 class="model-table-filter"
                 density="compact"
                 variant="outlined"
@@ -81,13 +86,13 @@ function reverse() {
             <VBtn
                 v-if="chosen !== undefined && chosen.directions.length > 1"
                 :icon="sort[0].order === 'asc' ? '$sortAsc' : '$sortDesc'"
-                :aria-label="sort[0].order === 'asc' ? 'Ascending' : 'Descending'"
+                :aria-label="sort[0].order === 'asc' ? texts.ascending : texts.descending"
                 variant="text"
                 size="small"
                 @click="reverse"
             />
         </div>
-        <VBtn v-if="anyOn" variant="text" size="small" @click="filters = {}">Clear filters</VBtn>
+        <VBtn v-if="anyOn" variant="text" size="small" @click="filters = {}">{{ texts.clearFilters }}</VBtn>
     </div>
 </template>
 

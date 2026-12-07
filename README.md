@@ -327,6 +327,24 @@ as [openapi-bridge-typescript](https://github.com/model-algebra/openapi-bridge-t
 
 Models without declarations keep the plain `VDataTable` behaviour. `ModelTableFilters` is the filter bar on its own.
 
+#### Texts
+
+The filter bar is in English. Its texts, and the words made of the names of definitions ("Last name: caseless"), are
+`ListTexts`: give some or all of them to a table with the `texts` prop, or to every table of the app with
+`ListTextsKey` (a ref or computed, for texts that change with the language); those of a table win.
+
+```ts
+import { ListTextsKey } from 'vuetify-bridge'
+const names: Record<string, string> = { contains: 'містить', caseless: 'без регістру' }
+app.provide(ListTextsKey, {
+    sortBy: 'Сортувати', ascending: 'За зростанням', descending: 'За спаданням', clearFilters: 'Скинути фільтри',
+    name: name => names[name] ?? name,
+})
+```
+
+`name(name)` turns a name the model gives into words: of a definition or predicate, shown after a colon in lower
+case; of a sort order or filter of the model, shown capitalized.
+
 Cells are formatted by type: numbers and dates by locale, `DECIMAL` with its scale, booleans as Yes/No, and JSON and
 nested records shortened. Override a cell with `#item.<name>="{ item, value, field, formatted }"`. All other `VDataTable` slots
 (`no-data`, `top`, headers…) are passed through.
@@ -347,7 +365,8 @@ The logic behind the components is exported for use in your own controls:
   **`useFormComponents`**: components form models name; **`ModelInputControl`** binds any Vuetify input to a field.
 - **`referencedModel`, `toResolver`, `useModels`, `ModelsKey`**: references between models.
 - **`filterRows`, `sortRows`, `listQuery`, `listSortOptions`, `listFilterOptions`, `sortLabel`, `filterLabel`**: sorting
-  and filtering of lists.
+  and filtering of lists; **`ListTexts`**, **`defaultListTexts`**, **`resolveListTexts`**, **`ListTextsKey`**,
+  **`useListTexts`**: their texts.
 
 ## Development
 

@@ -1,55 +1,55 @@
-import { inject as re, computed as m, isRef as K, provide as $e, ref as X, watch as J, defineComponent as A, mergeModels as N, useModel as x, createBlock as V, openBlock as b, unref as s, resolveDynamicComponent as G, h as ee, useSlots as Ve, createElementBlock as C, Fragment as q, renderSlot as Y, createVNode as M, withCtx as $, renderList as P, createTextVNode as w, toDisplayString as j, createCommentVNode as I, createSlots as ke, normalizeClass as $t, withModifiers as Vt, normalizeProps as Z, guardReactiveProps as ce, mergeProps as te, toHandlers as kt } from "vue";
-import { VCheckbox as We, VRow as St, VCol as Mt, VAlert as Tt, VInput as Se, VCard as me, VCardItem as fe, VCardTitle as ve, VCardSubtitle as Xe, VBtn as L, VCardText as ye, VCombobox as Ot, VSelect as Qe, VTextField as _e, VTextarea as xt, VForm as Nt, VSpacer as Ft, VDataTableServer as wt, VDataTable as At } from "vuetify/components";
-import { sortOptions as Et, filterOptions as jt } from "model-algebra-common";
-const et = /* @__PURE__ */ new Map([
+import { inject as _, computed as f, isRef as q, provide as be, ref as X, watch as J, defineComponent as j, mergeModels as N, useModel as F, createBlock as V, openBlock as g, unref as o, resolveDynamicComponent as G, h as te, useSlots as he, createElementBlock as C, Fragment as K, renderSlot as Y, createVNode as M, withCtx as $, renderList as P, createTextVNode as E, toDisplayString as A, createCommentVNode as I, createSlots as $e, normalizeClass as Vt, withModifiers as kt, normalizeProps as Z, guardReactiveProps as de, mergeProps as ne, toHandlers as St } from "vue";
+import { VCheckbox as He, VRow as Mt, VCol as Tt, VAlert as xt, VInput as Ve, VCard as ce, VCardItem as me, VCardTitle as fe, VCardSubtitle as We, VBtn as L, VCardText as ve, VCombobox as Ot, VSelect as Xe, VTextField as Qe, VTextarea as Ft, VForm as Nt, VSpacer as wt, VDataTableServer as At, VDataTable as Et } from "vuetify/components";
+import { sortOptions as jt, filterOptions as Ct } from "model-algebra-common";
+const _e = /* @__PURE__ */ new Map([
   ["integer", void 0],
   ["INT16", [-32768, 32767]],
   ["INT32", [-2147483648, 2147483647]],
   ["INT64", void 0]
-]), Ct = /* @__PURE__ */ new Set(["number", "FLOAT32", "FLOAT64", "DECIMAL"]), It = /* @__PURE__ */ new Set(["string", "STRING", "UUID", "DURATION"]), Dt = /* @__PURE__ */ new Set(["DATETIME", "TIMESTAMP", "TIMESTAMP_TZ"]), Lt = /* @__PURE__ */ new Set(["JSON", "UNION", "object", "array"]);
+]), It = /* @__PURE__ */ new Set(["number", "FLOAT32", "FLOAT64", "DECIMAL"]), Dt = /* @__PURE__ */ new Set(["string", "STRING", "UUID", "DURATION"]), Lt = /* @__PURE__ */ new Set(["DATETIME", "TIMESTAMP", "TIMESTAMP_TZ"]), Ut = /* @__PURE__ */ new Set(["JSON", "UNION", "object", "array"]);
 function R(e) {
   const t = e.constraints;
   return t == null ? {} : Array.isArray(t) ? Object.fromEntries(t.map((n) => [n.name, n.value])) : t;
 }
-function Me(e) {
+function ke(e) {
   const t = R(e).enum;
   if (Array.isArray(t)) return t;
   const n = e.type === "ARRAY" ? e.parameters?.items : e, l = n?.type === "ENUM" ? n.parameters?.values : void 0;
   return Array.isArray(l) ? l : void 0;
 }
-function ie(e) {
+function re(e) {
   const t = e.type;
-  return et.has(t) ? "integer" : Ct.has(t) ? "number" : It.has(t) ? "text" : t === "TEXT" ? "longText" : t === "boolean" || t === "BOOLEAN" ? "boolean" : t === "ENUM" ? "enum" : t === "date" || t === "DATE" ? "date" : t === "TIME" ? "time" : Dt.has(t) ? "datetime" : t === "OBJECT" ? "object" : Lt.has(t) ? "json" : "unsupported";
+  return _e.has(t) ? "integer" : It.has(t) ? "number" : Dt.has(t) ? "text" : t === "TEXT" ? "longText" : t === "boolean" || t === "BOOLEAN" ? "boolean" : t === "ENUM" ? "enum" : t === "date" || t === "DATE" ? "date" : t === "TIME" ? "time" : Lt.has(t) ? "datetime" : t === "OBJECT" ? "object" : Ut.has(t) ? "json" : "unsupported";
 }
 function U(e) {
   if (e.type === "ARRAY") {
-    if (Me(e) !== void 0) return "multiEnum";
-    const t = e.parameters?.items, n = t !== void 0 ? ie(t) : "json";
+    if (ke(e) !== void 0) return "multiEnum";
+    const t = e.parameters?.items, n = t !== void 0 ? re(t) : "json";
     return n === "text" ? "tags" : n === "object" ? "objectList" : "json";
   }
-  return R(e).enum !== void 0 && ie(e) === "text" ? "enum" : ie(e);
+  return R(e).enum !== void 0 && re(e) === "text" ? "enum" : re(e);
 }
-function Ut(e) {
+function Pt(e) {
   const t = e.type === "ARRAY" ? e.parameters?.items : e, n = t?.type === "OBJECT" ? t.parameters?.ref : void 0;
   return typeof n == "string" ? n : void 0;
 }
 function D(e) {
-  return e.label ?? se(e.name);
+  return e.label ?? et(e.name);
 }
-function se(e) {
+function et(e) {
   return e.replace(/([a-z0-9])([A-Z])/g, "$1 $2").replace(/([A-Z]+)([A-Z][a-z])/g, "$1 $2").split(/[\s_-]+/).filter((n) => n.length > 0).map((n, l) => {
-    const o = n.length > 1 && n === n.toUpperCase() ? n : n.toLowerCase();
-    return l === 0 ? o[0].toUpperCase() + o.slice(1) : o;
+    const s = n.length > 1 && n === n.toUpperCase() ? n : n.toLowerCase();
+    return l === 0 ? s[0].toUpperCase() + s.slice(1) : s;
   }).join(" ");
 }
-function Te(e) {
+function Se(e) {
   const t = R(e);
   return t.nullable === !1 || t.required === !0;
 }
 function tt(e, t) {
   return !(t === "create" && R(e).identity !== void 0);
 }
-function Pt(e, t) {
+function Rt(e, t) {
   if (t === "view" || U(e) === "unsupported") return !1;
   const n = R(e);
   return n.identity === "always" ? !1 : !(t === "edit" && (n.primaryKey === !0 || n.identity !== void 0));
@@ -57,33 +57,33 @@ function Pt(e, t) {
 function nt(e, t, n = []) {
   const l = new Map(e.fields.map((a) => [a.name, a]));
   return (t === void 0 ? e.fields : t.map((a) => {
-    const u = l.get(a);
-    if (u === void 0)
+    const r = l.get(a);
+    if (r === void 0)
       throw new Error(`Model ${e.metadata.name} has no field ${a}`);
-    return u;
+    return r;
   })).filter((a) => !n.includes(a.name));
 }
-function Rt(e) {
+function Bt(e) {
   const t = e.fields.find((l) => R(l).primaryKey === !0);
   if (t !== void 0) return t.name;
   const n = e.constraints?.find((l) => l.type === "primaryKey");
   return n?.fields?.length === 1 ? n.fields[0] : void 0;
 }
-function Oe(e) {
+function Me(e) {
   return Object.fromEntries(e.fields.map((t) => {
     const n = R(t).default, l = n !== null && typeof n == "object" && "value" in n ? n.value : null;
     return [t.name, l];
   }));
 }
-const H = (e, t = 2) => String(e).padStart(t, "0"), Le = (e) => `${e.getFullYear()}-${H(e.getMonth() + 1)}-${H(e.getDate())}`, Ue = (e) => `${H(e.getHours())}:${H(e.getMinutes())}:${H(e.getSeconds())}`;
-function Pe(e) {
+const H = (e, t = 2) => String(e).padStart(t, "0"), De = (e) => `${e.getFullYear()}-${H(e.getMonth() + 1)}-${H(e.getDate())}`, Le = (e) => `${H(e.getHours())}:${H(e.getMinutes())}:${H(e.getSeconds())}`;
+function Ue(e) {
   if (e instanceof Date) return e;
   if (typeof e == "string" && /(Z|[+-]\d\d:?\d\d)$/.test(e)) return new Date(e);
 }
 function Q(e) {
   return e == null || e === "" || Array.isArray(e) && e.length === 0;
 }
-function Re(e, t) {
+function Pe(e, t) {
   const n = U(e);
   switch (n) {
     case "multiEnum":
@@ -97,14 +97,14 @@ function Re(e, t) {
   if (t == null) return "";
   switch (n) {
     case "date": {
-      const l = Pe(t);
-      return l !== void 0 ? Le(l) : String(t).slice(0, 10);
+      const l = Ue(t);
+      return l !== void 0 ? De(l) : String(t).slice(0, 10);
     }
     case "time":
-      return t instanceof Date ? Ue(t) : String(t);
+      return t instanceof Date ? Le(t) : String(t);
     case "datetime": {
-      const l = Pe(t);
-      return l !== void 0 ? `${Le(l)}T${Ue(l)}` : String(t).replace(" ", "T").slice(0, 19);
+      const l = Ue(t);
+      return l !== void 0 ? `${De(l)}T${Le(l)}` : String(t).replace(" ", "T").slice(0, 19);
     }
     case "json":
     case "object":
@@ -114,7 +114,7 @@ function Re(e, t) {
       return String(t);
   }
 }
-function pe(e, t) {
+function ye(e, t) {
   const n = U(e);
   if (n === "multiEnum" || n === "tags")
     return { ok: !0, value: Array.isArray(t) ? t : [] };
@@ -142,14 +142,14 @@ function pe(e, t) {
       return { ok: !0, value: t };
   }
 }
-const Bt = {
+const Kt = {
   "=": "equal to",
   "!=": "different from",
   "<": "less than",
   "<=": "at most",
   ">": "greater than",
   ">=": "at least"
-}, Be = {
+}, Re = {
   required: (e) => `${e} is required`,
   number: (e) => `${e} must be a number`,
   integer: (e) => `${e} must be a whole number`,
@@ -163,57 +163,57 @@ const Bt = {
   duration: (e) => `${e} must be an ISO 8601 duration, e.g. P1DT2H`,
   date: (e) => `${e} must be a valid date`,
   json: (e) => `${e} must be valid JSON`,
-  check: (e, t, n) => `${e} must be ${Bt[t]} ${n}`
+  check: (e, t, n) => `${e} must be ${Kt[t]} ${n}`
 };
-function xe(e) {
-  return e === void 0 ? Be : { ...Be, ...e };
+function Te(e) {
+  return e === void 0 ? Re : { ...Re, ...e };
 }
-const qt = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i, Kt = /^-?P(?!$)(\d+(\.\d+)?Y)?(\d+(\.\d+)?M)?(\d+(\.\d+)?W)?(\d+(\.\d+)?D)?(T(?=\d)(\d+(\.\d+)?H)?(\d+(\.\d+)?M)?(\d+(\.\d+)?S)?)?$/;
-function zt(e) {
+const qt = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i, zt = /^-?P(?!$)(\d+(\.\d+)?Y)?(\d+(\.\d+)?M)?(\d+(\.\d+)?W)?(\d+(\.\d+)?D)?(T(?=\d)(\d+(\.\d+)?H)?(\d+(\.\d+)?M)?(\d+(\.\d+)?S)?)?$/;
+function Yt(e) {
   const [t, n] = String(e).split("e"), l = t.split(".")[1]?.length ?? 0;
   return Math.max(0, l - Number(n ?? 0));
 }
-const Yt = (e) => e instanceof Date ? !Number.isNaN(e.getTime()) : !Number.isNaN(new Date(String(e)).getTime());
-function Ne(e, t) {
-  const n = xe(t), l = D(e), o = U(e), a = R(e), u = e.parameters ?? {}, c = [], i = (d, r) => c.push((v) => d(v) || r);
-  if ((o === "integer" || o === "number") && i((d) => typeof d == "number" && Number.isFinite(d), n.number(l)), o === "integer") {
-    i((r) => Number.isInteger(r), n.integer(l));
-    const d = et.get(e.type);
-    d !== void 0 && (i((r) => r >= d[0], n.min(l, d[0])), i((r) => r <= d[1], n.max(l, d[1])));
+const Jt = (e) => e instanceof Date ? !Number.isNaN(e.getTime()) : !Number.isNaN(new Date(String(e)).getTime());
+function xe(e, t) {
+  const n = Te(t), l = D(e), s = U(e), a = R(e), r = e.parameters ?? {}, c = [], i = (u, d) => c.push((y) => u(y) || d);
+  if ((s === "integer" || s === "number") && i((u) => typeof u == "number" && Number.isFinite(u), n.number(l)), s === "integer") {
+    i((d) => Number.isInteger(d), n.integer(l));
+    const u = _e.get(e.type);
+    u !== void 0 && (i((d) => d >= u[0], n.min(l, u[0])), i((d) => d <= u[1], n.max(l, u[1])));
   }
-  if (e.type === "DECIMAL" && typeof u.scale == "number" && i((d) => zt(d) <= u.scale, n.decimals(l, u.scale)), typeof a.min == "number" && i((d) => d >= a.min, n.min(l, a.min)), typeof a.max == "number" && i((d) => d <= a.max, n.max(l, a.max)), e.type === "STRING" && typeof u.length == "number" && i((d) => String(d).length <= u.length, n.maxLength(l, u.length)), e.type === "UUID" && i((d) => qt.test(String(d)), n.uuid(l)), e.type === "DURATION" && i((d) => Kt.test(String(d)), n.duration(l)), typeof a.regex == "string" && e.type !== "ARRAY") {
-    const d = new RegExp(a.regex);
-    i((r) => d.test(String(r)), n.pattern(l, a.regex));
+  if (e.type === "DECIMAL" && typeof r.scale == "number" && i((u) => Yt(u) <= r.scale, n.decimals(l, r.scale)), typeof a.min == "number" && i((u) => u >= a.min, n.min(l, a.min)), typeof a.max == "number" && i((u) => u <= a.max, n.max(l, a.max)), e.type === "STRING" && typeof r.length == "number" && i((u) => String(u).length <= r.length, n.maxLength(l, r.length)), e.type === "UUID" && i((u) => qt.test(String(u)), n.uuid(l)), e.type === "DURATION" && i((u) => zt.test(String(u)), n.duration(l)), typeof a.regex == "string" && e.type !== "ARRAY") {
+    const u = new RegExp(a.regex);
+    i((d) => u.test(String(d)), n.pattern(l, a.regex));
   }
-  const f = Me(e);
-  f !== void 0 && i(
-    (d) => Array.isArray(d) ? d.every((r) => f.includes(r)) : f.includes(d),
-    n.oneOf(l, f)
-  ), (o === "date" || o === "datetime") && i(Yt, n.date(l));
-  const y = Te(e);
-  return [(d) => {
-    if (Q(d)) return y ? n.required(l) : !0;
-    for (const r of c) {
-      const v = r(d);
-      if (v !== !0) return v;
+  const v = ke(e);
+  v !== void 0 && i(
+    (u) => Array.isArray(u) ? u.every((d) => v.includes(d)) : v.includes(u),
+    n.oneOf(l, v)
+  ), (s === "date" || s === "datetime") && i(Jt, n.date(l));
+  const p = Se(e);
+  return [(u) => {
+    if (Q(u)) return p ? n.required(l) : !0;
+    for (const d of c) {
+      const y = d(u);
+      if (y !== !0) return y;
     }
     return !0;
   }];
 }
-function Jt(e, t) {
-  const n = xe(t), l = D(e), o = Ne(e, t);
+function Gt(e, t) {
+  const n = Te(t), l = D(e), s = xe(e, t);
   return [(a) => {
-    const u = pe(e, a);
-    if (!u.ok) return n[u.error](l);
-    for (const c of o) {
-      const i = c(u.value);
+    const r = ye(e, a);
+    if (!r.ok) return n[r.error](l);
+    for (const c of s) {
+      const i = c(r.value);
       if (i !== !0) return i;
     }
     return !0;
   }];
 }
-const qe = (e) => e instanceof Date ? e.getTime() : e;
-function Gt(e, t, n) {
+const Be = (e) => e instanceof Date ? e.getTime() : e;
+function Zt(e, t, n) {
   switch (e) {
     case "=":
       return t === n;
@@ -229,28 +229,28 @@ function Gt(e, t, n) {
       return t >= n;
   }
 }
-function Zt(e, t, n) {
-  const l = xe(n), o = new Map(e.fields.map((c) => [c.name, c])), a = (c) => {
-    const i = o.get(c);
+function Ht(e, t, n) {
+  const l = Te(n), s = new Map(e.fields.map((c) => [c.name, c])), a = (c) => {
+    const i = s.get(c);
     return i !== void 0 ? D(i) : c;
-  }, u = [];
+  }, r = [];
   for (const c of e.constraints ?? []) {
     if (c.type !== "check" || c.rule === void 0) continue;
-    const i = c.rule, f = t[i.field], y = i.otherField !== void 0 ? t[i.otherField] : i.value;
-    if (!(Q(f) || Q(y)) && !Gt(i.op, qe(f), qe(y))) {
-      const d = i.otherField !== void 0 ? a(i.otherField) : String(i.value);
-      u.push(l.check(a(i.field), i.op, d));
+    const i = c.rule, v = t[i.field], p = i.otherField !== void 0 ? t[i.otherField] : i.value;
+    if (!(Q(v) || Q(p)) && !Zt(i.op, Be(v), Be(p))) {
+      const u = i.otherField !== void 0 ? a(i.otherField) : String(i.value);
+      r.push(l.check(a(i.field), i.op, u));
     }
   }
-  return u;
+  return r;
 }
 const Ke = 60;
-function ze(e) {
+function qe(e) {
   if (e instanceof Date) return e;
   const t = String(e), n = /^(\d{4})-(\d{2})-(\d{2})$/.exec(t);
   return n !== null ? new Date(Number(n[1]), Number(n[2]) - 1, Number(n[3])) : new Date(t);
 }
-function ge(e, t, n) {
+function pe(e, t, n) {
   if (t == null) return "";
   switch (U(e)) {
     case "integer":
@@ -262,11 +262,11 @@ function ge(e, t, n) {
     case "boolean":
       return t ? "Yes" : "No";
     case "date": {
-      const l = ze(t);
+      const l = qe(t);
       return Number.isNaN(l.getTime()) ? String(t) : l.toLocaleDateString(n);
     }
     case "datetime": {
-      const l = ze(t);
+      const l = qe(t);
       return Number.isNaN(l.getTime()) ? String(t) : l.toLocaleString(n);
     }
     case "multiEnum":
@@ -284,178 +284,190 @@ function ge(e, t, n) {
       return String(t);
   }
 }
-function Ye(e) {
+function ze(e) {
   if (typeof e == "function") return e;
   const t = new Map(Array.isArray(e) ? e.map((n) => [n.metadata.name, n]) : Object.entries(e));
   return (n) => t.get(n);
 }
-const Ht = { "=": "=", "!=": "≠", "<": "<", "<=": "≤", ">": ">", ">=": "≥" }, be = (e) => {
-  const t = se(e);
+const Wt = { "=": "=", "!=": "≠", "<": "<", "<=": "≤", ">": ">", ">=": "≥" }, Oe = (e) => {
+  const t = et(e);
   return t.charAt(0).toLowerCase() + t.slice(1);
+}, Xt = {
+  sortBy: "Sort by",
+  ascending: "Ascending",
+  descending: "Descending",
+  clearFilters: "Clear filters",
+  name: Oe
 };
-function Wt(e) {
+function Qt(...e) {
+  return Object.assign({}, Xt, ...e.filter((t) => t !== void 0));
+}
+const lt = (e) => e.charAt(0).toUpperCase() + e.slice(1);
+function _t(e) {
   return e.fields.some((t) => t.sortable !== void 0 || t.filterable !== void 0) || e.sortings !== void 0 || e.filters !== void 0;
 }
-const lt = (e) => Et(e), Fe = (e) => jt(e);
-function ne(e, t) {
+const st = (e) => jt(e), Fe = (e) => Ct(e);
+function le(e, t) {
   return e.fields.find((n) => n.name === t);
 }
-function Xt(e, t) {
-  if (t.field === void 0) return se(t.key);
-  const n = D(ne(e, t.field));
-  return t.definitionName === "" ? n : `${n}: ${be(t.definitionName)}`;
+function en(e, t, n) {
+  const l = n?.name ?? Oe;
+  if (t.field === void 0) return lt(l(t.key));
+  const s = D(le(e, t.field));
+  return t.definitionName === "" ? s : `${s}: ${l(t.definitionName)}`;
 }
-function at(e, t) {
-  if (t.scope === "model") return se(t.name);
-  const n = D(ne(e, t.field)), l = t.definitionName !== "" ? `${n}: ${be(t.definitionName)}` : n;
-  if (t.predicate !== void 0) return t.definitionName !== "" ? l : `${n}: ${be(t.predicate)}`;
-  const o = t.op === "=" && t.input === "value" ? "" : ` ${Ht[t.op]}`;
-  if (t.input === "value") return `${l}${o}`;
-  if (t.definitionName !== "") return l;
-  const a = t.otherField !== void 0 ? D(ne(e, t.otherField)) : String(t.value);
-  return `${n}${o} ${a}`;
+function at(e, t, n) {
+  const l = n?.name ?? Oe;
+  if (t.scope === "model") return lt(l(t.name));
+  const s = D(le(e, t.field)), a = t.definitionName !== "" ? `${s}: ${l(t.definitionName)}` : s;
+  if (t.predicate !== void 0) return t.definitionName !== "" ? a : `${s}: ${l(t.predicate)}`;
+  const r = t.op === "=" && t.input === "value" ? "" : ` ${Wt[t.op]}`;
+  if (t.input === "value") return `${a}${r}`;
+  if (t.definitionName !== "") return a;
+  const c = t.otherField !== void 0 ? D(le(e, t.otherField)) : String(t.value);
+  return `${s}${r} ${c}`;
 }
-function Qt(e, t) {
-  const n = t.valueType === "field" || t.valueType === void 0 ? ne(e, t.field) : t.valueType;
+function tn(e, t, n) {
+  const l = t.valueType === "field" || t.valueType === void 0 ? le(e, t.field) : t.valueType;
   return {
     name: t.name,
-    label: at(e, t),
-    type: n.type,
-    ...n.parameters !== void 0 ? { parameters: n.parameters } : {}
+    label: at(e, t, n),
+    type: l.type,
+    ...l.parameters !== void 0 ? { parameters: l.parameters } : {}
   };
 }
-function we(e, t) {
+function Ne(e, t) {
   return e.input === "switch" ? t === !0 : !Q(t);
 }
 function W(e, t, n, l) {
-  const o = e?.[t];
-  if (o === void 0) throw new Error(`No ${n} ${t}: give it to the table in ${n === "function" ? "functions" : "predicates"}`);
-  return o(...l);
+  const s = e?.[t];
+  if (s === void 0) throw new Error(`No ${n} ${t}: give it to the table in ${n === "function" ? "functions" : "predicates"}`);
+  return s(...l);
 }
-const le = (e) => e instanceof Date ? e.getTime() : e;
-function _t(e, t, n) {
+const se = (e) => e instanceof Date ? e.getTime() : e;
+function nn(e, t, n) {
   if (e == null || n === null || n === void 0) return !1;
-  const l = le(e), o = le(n);
+  const l = se(e), s = se(n);
   switch (t) {
     case "=":
-      return l === o;
+      return l === s;
     case "!=":
-      return l !== o;
+      return l !== s;
     case "<":
-      return l < o;
+      return l < s;
     case "<=":
-      return l <= o;
+      return l <= s;
     case ">":
-      return l > o;
+      return l > s;
     case ">=":
-      return l >= o;
+      return l >= s;
   }
 }
-function en(e, t, n, l) {
-  const o = e.input === "value" ? [n] : [];
+function ln(e, t, n, l) {
+  const s = e.input === "value" ? [n] : [];
   if (e.predicate !== void 0) {
-    const i = e.scope === "field" ? [t[e.field], t, ...o] : [t, ...o];
+    const i = e.scope === "field" ? [t[e.field], t, ...s] : [t, ...s];
     return W(l.predicates, e.predicate, "predicate", i) === !0;
   }
-  const a = t[e.field], u = e.function !== void 0 ? W(l.functions, e.function, "function", [a, t]) : a, c = e.input === "value" ? n : e.otherField !== void 0 ? t[e.otherField] : e.value;
-  return _t(u, e.op, c);
+  const a = t[e.field], r = e.function !== void 0 ? W(l.functions, e.function, "function", [a, t]) : a, c = e.input === "value" ? n : e.otherField !== void 0 ? t[e.otherField] : e.value;
+  return nn(r, e.op, c);
 }
-function tn(e, t, n, l = {}) {
-  const o = Fe(e).filter((a) => we(a, n[a.name]));
-  return o.length === 0 ? t : t.filter((a) => o.every((u) => en(u, a, n[u.name], l)));
+function sn(e, t, n, l = {}) {
+  const s = Fe(e).filter((a) => Ne(a, n[a.name]));
+  return s.length === 0 ? t : t.filter((a) => s.every((r) => ln(r, a, n[r.name], l)));
 }
-function Je(e, t, n, l = "last") {
-  const o = e == null, a = t == null;
-  if (o || a) return o === a ? 0 : o === (l === "first") ? -1 : 1;
-  const u = le(e), c = le(t);
-  return (typeof u == "string" && typeof c == "string" ? u.localeCompare(c) : u < c ? -1 : u > c ? 1 : 0) * n;
+function Ye(e, t, n, l = "last") {
+  const s = e == null, a = t == null;
+  if (s || a) return s === a ? 0 : s === (l === "first") ? -1 : 1;
+  const r = se(e), c = se(t);
+  return (typeof r == "string" && typeof c == "string" ? r.localeCompare(c) : r < c ? -1 : r > c ? 1 : 0) * n;
 }
 function ae(e, t) {
-  const n = lt(e);
+  const n = st(e);
   return n.find((l) => l.key === t) ?? n.find((l) => l.field === t);
 }
-function nn(e, t, n, l = {}) {
-  const o = n.map((a) => {
-    const u = ae(e, a.key);
-    if (u === void 0) throw new Error(`Model ${e.metadata.name} can't be sorted by ${a.key}`);
+function an(e, t, n, l = {}) {
+  const s = n.map((a) => {
+    const r = ae(e, a.key);
+    if (r === void 0) throw new Error(`Model ${e.metadata.name} can't be sorted by ${a.key}`);
     const c = a.order === "desc" ? -1 : 1;
-    if (u.sortKeys !== void 0) {
-      const d = u.sortKeys.map((r) => ({
-        value: (v) => r.field === void 0 ? W(l.functions, r.function, "function", [v]) : r.function !== void 0 ? W(l.functions, r.function, "function", [v[r.field], v]) : v[r.field],
-        sign: r.direction === "desc" ? -1 : 1,
-        nulls: r.nulls
+    if (r.sortKeys !== void 0) {
+      const u = r.sortKeys.map((d) => ({
+        value: (y) => d.field === void 0 ? W(l.functions, d.function, "function", [y]) : d.function !== void 0 ? W(l.functions, d.function, "function", [y[d.field], y]) : y[d.field],
+        sign: d.direction === "desc" ? -1 : 1,
+        nulls: d.nulls
       }));
-      return (r, v) => {
-        for (const g of d) {
-          const p = Je(g.value(r), g.value(v), g.sign * c, g.nulls);
-          if (p !== 0) return p;
+      return (d, y) => {
+        for (const b of u) {
+          const m = Ye(b.value(d), b.value(y), b.sign * c, b.nulls);
+          if (m !== 0) return m;
         }
         return 0;
       };
     }
-    const { field: i, definition: f } = u, y = (d) => f.function !== void 0 ? W(l.functions, f.function, "function", [d[i], d]) : d[i];
-    return (d, r) => Je(y(d), y(r), c, f.nulls);
+    const { field: i, definition: v } = r, p = (u) => v.function !== void 0 ? W(l.functions, v.function, "function", [u[i], u]) : u[i];
+    return (u, d) => Ye(p(u), p(d), c, v.nulls);
   });
-  return o.length === 0 ? t : [...t].sort((a, u) => {
-    for (const c of o) {
-      const i = c(a, u);
+  return s.length === 0 ? t : [...t].sort((a, r) => {
+    for (const c of s) {
+      const i = c(a, r);
       if (i !== 0) return i;
     }
     return 0;
   });
 }
-function ln(e, t) {
+function on(e, t) {
   return t.map((n) => {
     const l = ae(e, n.key);
     if (l === void 0) throw new Error(`Model ${e.metadata.name} can't be sorted by ${n.key}`);
     return n.order === "desc" ? `-${l.key}` : l.key;
   });
 }
-function an(e, t) {
+function rn(e, t) {
   const n = {};
   t.itemsPerPage > 0 && (n.limit = t.itemsPerPage, n.offset = (t.page - 1) * t.itemsPerPage);
-  const l = ln(e, t.sort);
+  const l = on(e, t.sort);
   l.length > 0 && (n.sort = l.join(","));
-  for (const o of Fe(e))
-    we(o, t.filters[o.name]) && (n[o.name] = t.filters[o.name]);
+  for (const s of Fe(e))
+    Ne(s, t.filters[s.name]) && (n[s.name] = t.filters[s.name]);
   return n;
 }
 const oe = (e) => e.form ?? {}, ot = (e) => e.form ?? {};
-function on(e) {
+function un(e) {
   const { label: t, hint: n } = oe(e);
   return t === void 0 && n === void 0 ? e : Object.assign(Object.create(Object.getPrototypeOf(e)), e, {
     ...t !== void 0 ? { label: t } : {},
     ...n !== void 0 ? { description: n } : {}
   });
 }
-const Ge = /* @__PURE__ */ Symbol("vuetify-bridge models"), rn = () => {
+const Je = /* @__PURE__ */ Symbol("vuetify-bridge models"), dn = () => {
 };
 function rt(e) {
-  const t = re(Ge, void 0), n = m(() => {
+  const t = _(Je, void 0), n = f(() => {
     const l = e();
-    return l !== void 0 ? Ye(l) : t === void 0 ? rn : K(t) ? t.value : Ye(t);
+    return l !== void 0 ? ze(l) : t === void 0 ? dn : q(t) ? t.value : ze(t);
   });
-  return $e(Ge, n), n;
+  return be(Je, n), n;
 }
-const Ze = (e, t) => e === t || JSON.stringify(e) === JSON.stringify(t);
-function _(e, t, n) {
-  const l = X(Re(e(), t.value));
-  return J(l, (o) => {
-    const a = pe(e(), o);
-    a.ok && !Ze(a.value, t.value) && (t.value = a.value);
-  }), J([t, e], ([o]) => {
-    const a = pe(e(), l.value);
-    (!a.ok || !Ze(a.value, o)) && (l.value = Re(e(), o));
+const Ge = (e, t) => e === t || JSON.stringify(e) === JSON.stringify(t);
+function ee(e, t, n) {
+  const l = X(Pe(e(), t.value));
+  return J(l, (s) => {
+    const a = ye(e(), s);
+    a.ok && !Ge(a.value, t.value) && (t.value = a.value);
+  }), J([t, e], ([s]) => {
+    const a = ye(e(), l.value);
+    (!a.ok || !Ge(a.value, s)) && (l.value = Pe(e(), s));
   }, { deep: !0 }), {
     input: l,
-    kind: m(() => U(e())),
-    label: m(() => D(e())),
-    hint: m(() => e().description),
-    required: m(() => Te(e())),
-    rules: m(() => Jt(e(), n()))
+    kind: f(() => U(e())),
+    label: f(() => D(e())),
+    hint: f(() => e().description),
+    required: f(() => Se(e())),
+    rules: f(() => Gt(e(), n()))
   };
 }
-const sn = /* @__PURE__ */ A({
+const cn = /* @__PURE__ */ j({
   __name: "ModelBooleanField",
   props: /* @__PURE__ */ N({
     field: {},
@@ -467,18 +479,18 @@ const sn = /* @__PURE__ */ A({
   }),
   emits: ["update:modelValue"],
   setup(e) {
-    const t = e, n = x(e, "modelValue"), { input: l, label: o, hint: a, rules: u } = _(() => t.field, n, () => t.messages);
-    return (c, i) => (b(), V(s(We), {
-      modelValue: s(l),
-      "onUpdate:modelValue": i[0] || (i[0] = (f) => K(l) ? l.value = f : null),
-      label: s(o),
-      hint: s(a),
-      "persistent-hint": s(a) !== void 0,
-      rules: s(u),
+    const t = e, n = F(e, "modelValue"), { input: l, label: s, hint: a, rules: r } = ee(() => t.field, n, () => t.messages);
+    return (c, i) => (g(), V(o(He), {
+      modelValue: o(l),
+      "onUpdate:modelValue": i[0] || (i[0] = (v) => q(l) ? l.value = v : null),
+      label: o(s),
+      hint: o(a),
+      "persistent-hint": o(a) !== void 0,
+      rules: o(r),
       readonly: e.readonly
     }, null, 8, ["modelValue", "label", "hint", "persistent-hint", "rules", "readonly"]));
   }
-}), un = /* @__PURE__ */ A({
+}), mn = /* @__PURE__ */ j({
   __name: "ModelInputControl",
   props: /* @__PURE__ */ N({
     field: {},
@@ -491,40 +503,40 @@ const sn = /* @__PURE__ */ A({
   }),
   emits: ["update:modelValue"],
   setup(e) {
-    const t = e, n = x(e, "modelValue"), { input: l, label: o, hint: a, rules: u } = _(() => t.field, n, () => t.messages);
-    return (c, i) => (b(), V(G(e.control), {
-      modelValue: s(l),
-      "onUpdate:modelValue": i[0] || (i[0] = (f) => K(l) ? l.value = f : null),
-      label: s(o),
-      hint: s(a),
-      rules: s(u),
+    const t = e, n = F(e, "modelValue"), { input: l, label: s, hint: a, rules: r } = ee(() => t.field, n, () => t.messages);
+    return (c, i) => (g(), V(G(e.control), {
+      modelValue: o(l),
+      "onUpdate:modelValue": i[0] || (i[0] = (v) => q(l) ? l.value = v : null),
+      label: o(s),
+      hint: o(a),
+      rules: o(r),
       readonly: e.readonly
     }, null, 8, ["modelValue", "label", "hint", "rules", "readonly"]));
   }
-}), he = /* @__PURE__ */ Symbol("FormComponents"), st = (e) => (t) => typeof t != "string" ? t : e()[t] ?? G(t);
-function dn(e) {
-  const t = re(he, {}), n = m(() => ({ ...s(t), ...e() }));
-  return $e(he, n), st(() => n.value);
+}), ge = /* @__PURE__ */ Symbol("FormComponents"), it = (e) => (t) => typeof t != "string" ? t : e()[t] ?? G(t);
+function fn(e) {
+  const t = _(ge, {}), n = f(() => ({ ...o(t), ...e() }));
+  return be(ge, n), it(() => n.value);
 }
-function cn() {
-  const e = re(he, {});
-  return st(() => s(e));
+function vn() {
+  const e = _(ge, {});
+  return it(() => o(e));
 }
-const it = /* @__PURE__ */ Symbol("FormFields");
-function mn(e) {
-  $e(it, e);
+const ut = /* @__PURE__ */ Symbol("FormFields");
+function yn(e) {
+  be(ut, e);
 }
-function fn() {
-  const e = re(it, void 0);
+function pn() {
+  const e = _(ut, void 0);
   if (e === void 0) throw new Error("ModelFormField must be inside a ModelForm or ModelFields");
   return e;
 }
-function He(e, t) {
+function Ze(e, t) {
   if (typeof e == "string") return !1;
   const n = e.props;
   return Array.isArray(n) ? n.includes(t) : typeof n == "object" && n !== null && t in n;
 }
-const vn = A({
+const gn = j({
   name: "ModelFormField",
   inheritAttrs: !1,
   props: {
@@ -534,30 +546,30 @@ const vn = A({
     field: { type: Object, default: void 0 }
   },
   setup(e, { attrs: t }) {
-    const n = fn(), l = cn(), o = m(() => {
+    const n = pn(), l = vn(), s = f(() => {
       if (e.field !== void 0) return e.field;
-      const a = n.model(), u = a.fields.find((c) => c.name === e.name);
-      if (u === void 0) throw new Error(`Model ${a.metadata.name} has no field ${e.name}`);
-      return u;
+      const a = n.model(), r = a.fields.find((c) => c.name === e.name);
+      if (r === void 0) throw new Error(`Model ${a.metadata.name} has no field ${e.name}`);
+      return r;
     });
     return () => {
-      const a = oe(o.value), u = on(o.value), c = n.mode();
-      if (a.hidden === !0 || !tt(u, c)) return null;
-      const i = n.record.value[u.name], f = (g) => n.update(u.name, g), y = !Pt(u, c), d = n.messages(), r = n.slots[`field.${u.name}`], v = () => {
-        if (r !== void 0) return r({ field: u, value: i, update: f, readonly: y });
-        const g = { ...a.props, ...t, modelValue: i, "onUpdate:modelValue": f, field: u, readonly: y, messages: d };
-        if (a.control === void 0) return ee(dt, { ...g, mode: c });
-        const p = l(a.control);
-        return He(p, "field") ? ee(p, He(p, "mode") ? { ...g, mode: c } : g) : ee(un, { ...g, control: p });
+      const a = oe(s.value), r = un(s.value), c = n.mode();
+      if (a.hidden === !0 || !tt(r, c)) return null;
+      const i = n.record.value[r.name], v = (b) => n.update(r.name, b), p = !Rt(r, c), u = n.messages(), d = n.slots[`field.${r.name}`], y = () => {
+        if (d !== void 0) return d({ field: r, value: i, update: v, readonly: p });
+        const b = { ...a.props, ...t, modelValue: i, "onUpdate:modelValue": v, field: r, readonly: p, messages: u };
+        if (a.control === void 0) return te(ct, { ...b, mode: c });
+        const m = l(a.control);
+        return Ze(m, "field") ? te(m, Ze(m, "mode") ? { ...b, mode: c } : b) : te(mn, { ...b, control: m });
       };
-      return a.row === void 0 ? v() : ee(
+      return a.row === void 0 ? y() : te(
         l(a.row),
-        { field: u, value: i, update: f, readonly: y, mode: c, record: n.record.value },
-        { default: v }
+        { field: r, value: i, update: v, readonly: p, mode: c, record: n.record.value },
+        { default: y }
       );
     };
   }
-}), Ae = /* @__PURE__ */ A({
+}), we = /* @__PURE__ */ j({
   __name: "ModelFields",
   props: /* @__PURE__ */ N({
     model: {},
@@ -572,35 +584,35 @@ const vn = A({
   }),
   emits: ["update:modelValue"],
   setup(e) {
-    const t = e, n = x(e, "modelValue"), l = Ve(), o = m(() => nt(t.model, t.fields ?? ot(t.model).order, t.exclude).filter((y) => tt(y, t.mode) && oe(y).hidden !== !0)), a = m(() => Zt(t.model, n.value, t.messages)), u = [() => a.value.length === 0 || a.value[0]], c = /* @__PURE__ */ new Set(["longText", "json", "tags", "multiEnum", "object", "objectList"]), i = (y) => oe(y).cols ?? (c.has(U(y)) ? 12 : 6);
-    function f(y, d) {
-      n.value = { ...n.value, [y]: d };
+    const t = e, n = F(e, "modelValue"), l = he(), s = f(() => nt(t.model, t.fields ?? ot(t.model).order, t.exclude).filter((p) => tt(p, t.mode) && oe(p).hidden !== !0)), a = f(() => Ht(t.model, n.value, t.messages)), r = [() => a.value.length === 0 || a.value[0]], c = /* @__PURE__ */ new Set(["longText", "json", "tags", "multiEnum", "object", "objectList"]), i = (p) => oe(p).cols ?? (c.has(U(p)) ? 12 : 6);
+    function v(p, u) {
+      n.value = { ...n.value, [p]: u };
     }
-    return mn({
+    return yn({
       model: () => t.model,
       record: n,
-      update: f,
+      update: v,
       mode: () => t.mode,
       messages: () => t.messages,
       slots: l
-    }), (y, d) => (b(), C(q, null, [
-      Y(y.$slots, "default", {
-        fields: o.value,
+    }), (p, u) => (g(), C(K, null, [
+      Y(p.$slots, "default", {
+        fields: s.value,
         record: n.value,
-        update: f,
+        update: v,
         mode: e.mode
       }, () => [
-        M(s(St), null, {
+        M(o(Mt), null, {
           default: $(() => [
-            (b(!0), C(q, null, P(o.value, (r) => (b(), V(s(Mt), {
-              key: r.name,
+            (g(!0), C(K, null, P(s.value, (d) => (g(), V(o(Tt), {
+              key: d.name,
               cols: "12",
-              md: i(r)
+              md: i(d)
             }, {
               default: $(() => [
-                M(s(vn), {
-                  name: r.name,
-                  field: r
+                M(o(gn), {
+                  name: d.name,
+                  field: d
                 }, null, 8, ["name", "field"])
               ]),
               _: 2
@@ -609,27 +621,27 @@ const vn = A({
           _: 1
         })
       ]),
-      (b(!0), C(q, null, P(a.value, (r) => (b(), V(s(Tt), {
-        key: r,
+      (g(!0), C(K, null, P(a.value, (d) => (g(), V(o(xt), {
+        key: d,
         type: "error",
         variant: "tonal",
         density: "compact",
         class: "mb-2"
       }, {
         default: $(() => [
-          w(j(r), 1)
+          E(A(d), 1)
         ]),
         _: 2
       }, 1024))), 128)),
-      M(s(Se), {
+      M(o(Ve), {
         "model-value": n.value,
-        rules: u,
+        rules: r,
         class: "d-none",
         "hide-details": ""
       }, null, 8, ["model-value"])
     ], 64));
   }
-}), yn = /* @__PURE__ */ A({
+}), bn = /* @__PURE__ */ j({
   __name: "ModelObjectField",
   props: /* @__PURE__ */ N({
     model: {},
@@ -643,71 +655,71 @@ const vn = A({
   }),
   emits: ["update:modelValue"],
   setup(e) {
-    const t = e, n = x(e, "modelValue"), l = m(() => D(t.field)), o = m(() => Te(t.field)), a = m(() => Ne(t.field, t.messages)), u = X(!1), c = m(() => t.readonly ? "view" : u.value ? "create" : t.mode ?? "edit");
+    const t = e, n = F(e, "modelValue"), l = f(() => D(t.field)), s = f(() => Se(t.field)), a = f(() => xe(t.field, t.messages)), r = X(!1), c = f(() => t.readonly ? "view" : r.value ? "create" : t.mode ?? "edit");
     function i() {
-      u.value = !0, n.value = Oe(t.model);
+      r.value = !0, n.value = Me(t.model);
     }
-    function f() {
-      u.value = !1, n.value = null;
+    function v() {
+      r.value = !1, n.value = null;
     }
-    return (y, d) => (b(), V(s(Se), {
+    return (p, u) => (g(), V(o(Ve), {
       "model-value": n.value,
       rules: a.value,
       class: "model-object-field"
     }, {
       default: $(() => [
-        M(s(me), {
+        M(o(ce), {
           variant: "outlined",
           class: "w-100"
         }, {
           default: $(() => [
-            M(s(fe), null, {
+            M(o(me), null, {
               append: $(() => [
-                n.value == null && !e.readonly ? (b(), V(s(L), {
+                n.value == null && !e.readonly ? (g(), V(o(L), {
                   key: 0,
                   variant: "tonal",
                   size: "small",
                   "prepend-icon": "$plus",
                   onClick: i
                 }, {
-                  default: $(() => [...d[1] || (d[1] = [
-                    w("Add", -1)
+                  default: $(() => [...u[1] || (u[1] = [
+                    E("Add", -1)
                   ])]),
                   _: 1
-                })) : n.value != null && !e.readonly && !o.value ? (b(), V(s(L), {
+                })) : n.value != null && !e.readonly && !s.value ? (g(), V(o(L), {
                   key: 1,
                   variant: "text",
                   size: "small",
                   "prepend-icon": "$delete",
-                  onClick: f
+                  onClick: v
                 }, {
-                  default: $(() => [...d[2] || (d[2] = [
-                    w("Remove", -1)
+                  default: $(() => [...u[2] || (u[2] = [
+                    E("Remove", -1)
                   ])]),
                   _: 1
                 })) : I("", !0)
               ]),
               default: $(() => [
-                M(s(ve), { class: "text-body-1" }, {
+                M(o(fe), { class: "text-body-1" }, {
                   default: $(() => [
-                    w(j(l.value), 1)
+                    E(A(l.value), 1)
                   ]),
                   _: 1
                 }),
-                e.field.description ? (b(), V(s(Xe), { key: 0 }, {
+                e.field.description ? (g(), V(o(We), { key: 0 }, {
                   default: $(() => [
-                    w(j(e.field.description), 1)
+                    E(A(e.field.description), 1)
                   ]),
                   _: 1
                 })) : I("", !0)
               ]),
               _: 1
             }),
-            n.value != null ? (b(), V(s(ye), { key: 0 }, {
+            n.value != null ? (g(), V(o(ve), { key: 0 }, {
               default: $(() => [
-                M(Ae, {
+                M(we, {
                   modelValue: n.value,
-                  "onUpdate:modelValue": d[0] || (d[0] = (r) => n.value = r),
+                  "onUpdate:modelValue": u[0] || (u[0] = (d) => n.value = d),
                   model: e.model,
                   mode: c.value,
                   messages: e.messages
@@ -722,10 +734,10 @@ const vn = A({
       _: 1
     }, 8, ["model-value", "rules"]));
   }
-}), pn = {
+}), hn = {
   key: 0,
   class: "text-medium-emphasis"
-}, gn = /* @__PURE__ */ A({
+}, $n = /* @__PURE__ */ j({
   __name: "ModelObjectListField",
   props: /* @__PURE__ */ N({
     model: {},
@@ -739,87 +751,87 @@ const vn = A({
   }),
   emits: ["update:modelValue"],
   setup(e) {
-    const t = e, n = x(e, "modelValue"), l = m(() => n.value ?? []), o = m(() => D(t.field)), a = m(() => D({ name: t.model.metadata.name })), u = m(() => Ne(t.field, t.messages));
+    const t = e, n = F(e, "modelValue"), l = f(() => n.value ?? []), s = f(() => D(t.field)), a = f(() => D({ name: t.model.metadata.name })), r = f(() => xe(t.field, t.messages));
     let c = 0;
-    const i = X([]), f = X(/* @__PURE__ */ new Set());
-    J(() => l.value.length, (p) => {
-      i.value.length !== p && (i.value = Array.from({ length: p }, () => c++));
+    const i = X([]), v = X(/* @__PURE__ */ new Set());
+    J(() => l.value.length, (m) => {
+      i.value.length !== m && (i.value = Array.from({ length: m }, () => c++));
     }, { immediate: !0 });
-    const y = (p) => t.readonly ? "view" : f.value.has(i.value[p]) ? "create" : t.mode ?? "edit";
-    function d(p, E) {
-      n.value = l.value.map((O, T) => T === p ? E : O);
+    const p = (m) => t.readonly ? "view" : v.value.has(i.value[m]) ? "create" : t.mode ?? "edit";
+    function u(m, O) {
+      n.value = l.value.map((x, T) => T === m ? O : x);
     }
-    function r() {
-      const p = c++;
-      i.value = [...i.value, p], f.value = new Set(f.value).add(p), n.value = [...l.value, Oe(t.model)];
+    function d() {
+      const m = c++;
+      i.value = [...i.value, m], v.value = new Set(v.value).add(m), n.value = [...l.value, Me(t.model)];
     }
-    function v(p) {
-      i.value = i.value.filter((E, O) => O !== p), n.value = l.value.filter((E, O) => O !== p);
+    function y(m) {
+      i.value = i.value.filter((O, x) => x !== m), n.value = l.value.filter((O, x) => x !== m);
     }
-    function g(p, E) {
-      const O = (T) => {
-        const F = [...T];
-        return [F[p], F[p + E]] = [F[p + E], F[p]], F;
+    function b(m, O) {
+      const x = (T) => {
+        const w = [...T];
+        return [w[m], w[m + O]] = [w[m + O], w[m]], w;
       };
-      i.value = O(i.value), n.value = O(l.value);
+      i.value = x(i.value), n.value = x(l.value);
     }
-    return (p, E) => (b(), V(s(Se), {
+    return (m, O) => (g(), V(o(Ve), {
       "model-value": l.value,
-      rules: u.value,
+      rules: r.value,
       class: "model-object-list-field"
     }, {
       default: $(() => [
-        M(s(me), {
+        M(o(ce), {
           variant: "outlined",
           class: "w-100"
         }, {
           default: $(() => [
-            M(s(fe), null, {
+            M(o(me), null, {
               append: $(() => [
-                e.readonly ? I("", !0) : (b(), V(s(L), {
+                e.readonly ? I("", !0) : (g(), V(o(L), {
                   key: 0,
                   variant: "tonal",
                   size: "small",
                   "prepend-icon": "$plus",
-                  onClick: r
+                  onClick: d
                 }, {
                   default: $(() => [
-                    w(" Add " + j(a.value.toLowerCase()), 1)
+                    E(" Add " + A(a.value.toLowerCase()), 1)
                   ]),
                   _: 1
                 }))
               ]),
               default: $(() => [
-                M(s(ve), { class: "text-body-1" }, {
+                M(o(fe), { class: "text-body-1" }, {
                   default: $(() => [
-                    w(j(o.value), 1)
+                    E(A(s.value), 1)
                   ]),
                   _: 1
                 }),
-                e.field.description ? (b(), V(s(Xe), { key: 0 }, {
+                e.field.description ? (g(), V(o(We), { key: 0 }, {
                   default: $(() => [
-                    w(j(e.field.description), 1)
+                    E(A(e.field.description), 1)
                   ]),
                   _: 1
                 })) : I("", !0)
               ]),
               _: 1
             }),
-            M(s(ye), null, {
+            M(o(ve), null, {
               default: $(() => [
-                l.value.length === 0 ? (b(), C("p", pn, "No " + j(a.value.toLowerCase()) + " items.", 1)) : I("", !0),
-                (b(!0), C(q, null, P(l.value, (O, T) => (b(), V(s(me), {
+                l.value.length === 0 ? (g(), C("p", hn, "No " + A(a.value.toLowerCase()) + " items.", 1)) : I("", !0),
+                (g(!0), C(K, null, P(l.value, (x, T) => (g(), V(o(ce), {
                   key: i.value[T],
                   variant: "tonal",
                   class: "mb-3",
                   "aria-label": `${a.value} ${T + 1}`
                 }, {
                   default: $(() => [
-                    M(s(fe), null, ke({
+                    M(o(me), null, $e({
                       default: $(() => [
-                        M(s(ve), { class: "text-body-2" }, {
+                        M(o(fe), { class: "text-body-2" }, {
                           default: $(() => [
-                            w(j(a.value) + " " + j(T + 1), 1)
+                            E(A(a.value) + " " + A(T + 1), 1)
                           ]),
                           _: 2
                         }, 1024)
@@ -829,41 +841,41 @@ const vn = A({
                       e.readonly ? void 0 : {
                         name: "append",
                         fn: $(() => [
-                          M(s(L), {
+                          M(o(L), {
                             icon: "$expand",
                             variant: "text",
                             size: "small",
                             disabled: T === l.value.length - 1,
                             "aria-label": `Move ${a.value} ${T + 1} down`,
-                            onClick: (F) => g(T, 1)
+                            onClick: (w) => b(T, 1)
                           }, null, 8, ["disabled", "aria-label", "onClick"]),
-                          M(s(L), {
+                          M(o(L), {
                             icon: "$collapse",
                             variant: "text",
                             size: "small",
                             disabled: T === 0,
                             "aria-label": `Move ${a.value} ${T + 1} up`,
-                            onClick: (F) => g(T, -1)
+                            onClick: (w) => b(T, -1)
                           }, null, 8, ["disabled", "aria-label", "onClick"]),
-                          M(s(L), {
+                          M(o(L), {
                             icon: "$delete",
                             variant: "text",
                             size: "small",
                             "aria-label": `Remove ${a.value} ${T + 1}`,
-                            onClick: (F) => v(T)
+                            onClick: (w) => y(T)
                           }, null, 8, ["aria-label", "onClick"])
                         ]),
                         key: "0"
                       }
                     ]), 1024),
-                    M(s(ye), null, {
+                    M(o(ve), null, {
                       default: $(() => [
-                        M(Ae, {
-                          "model-value": O,
+                        M(we, {
+                          "model-value": x,
                           model: e.model,
-                          mode: y(T),
+                          mode: p(T),
                           messages: e.messages,
-                          "onUpdate:modelValue": (F) => d(T, F)
+                          "onUpdate:modelValue": (w) => u(T, w)
                         }, null, 8, ["model-value", "model", "mode", "messages", "onUpdate:modelValue"])
                       ]),
                       _: 2
@@ -881,7 +893,7 @@ const vn = A({
       _: 1
     }, 8, ["model-value", "rules"]));
   }
-}), ue = /* @__PURE__ */ A({
+}), ie = /* @__PURE__ */ j({
   __name: "ModelSelectField",
   props: /* @__PURE__ */ N({
     field: {},
@@ -893,34 +905,34 @@ const vn = A({
   }),
   emits: ["update:modelValue"],
   setup(e) {
-    const t = e, n = x(e, "modelValue"), { input: l, kind: o, label: a, hint: u, required: c, rules: i } = _(() => t.field, n, () => t.messages), f = m(() => Me(t.field) ?? []);
-    return (y, d) => s(o) === "tags" ? (b(), V(s(Ot), {
+    const t = e, n = F(e, "modelValue"), { input: l, kind: s, label: a, hint: r, required: c, rules: i } = ee(() => t.field, n, () => t.messages), v = f(() => ke(t.field) ?? []);
+    return (p, u) => o(s) === "tags" ? (g(), V(o(Ot), {
       key: 0,
-      modelValue: s(l),
-      "onUpdate:modelValue": d[0] || (d[0] = (r) => K(l) ? l.value = r : null),
-      label: s(a),
-      hint: s(u),
-      rules: s(i),
+      modelValue: o(l),
+      "onUpdate:modelValue": u[0] || (u[0] = (d) => q(l) ? l.value = d : null),
+      label: o(a),
+      hint: o(r),
+      rules: o(i),
       readonly: e.readonly,
       multiple: "",
       chips: "",
       "closable-chips": "",
       "hide-no-data": ""
-    }, null, 8, ["modelValue", "label", "hint", "rules", "readonly"])) : (b(), V(s(Qe), {
+    }, null, 8, ["modelValue", "label", "hint", "rules", "readonly"])) : (g(), V(o(Xe), {
       key: 1,
-      modelValue: s(l),
-      "onUpdate:modelValue": d[1] || (d[1] = (r) => K(l) ? l.value = r : null),
-      items: f.value,
-      multiple: s(o) === "multiEnum",
-      chips: s(o) === "multiEnum",
-      clearable: !s(c) && !e.readonly,
-      label: s(a),
-      hint: s(u),
-      rules: s(i),
+      modelValue: o(l),
+      "onUpdate:modelValue": u[1] || (u[1] = (d) => q(l) ? l.value = d : null),
+      items: v.value,
+      multiple: o(s) === "multiEnum",
+      chips: o(s) === "multiEnum",
+      clearable: !o(c) && !e.readonly,
+      label: o(a),
+      hint: o(r),
+      rules: o(i),
       readonly: e.readonly
     }, null, 8, ["modelValue", "items", "multiple", "chips", "clearable", "label", "hint", "rules", "readonly"]));
   }
-}), z = /* @__PURE__ */ A({
+}), z = /* @__PURE__ */ j({
   __name: "ModelTextField",
   props: /* @__PURE__ */ N({
     field: {},
@@ -932,19 +944,19 @@ const vn = A({
   }),
   emits: ["update:modelValue"],
   setup(e) {
-    const t = e, n = x(e, "modelValue"), { input: l, kind: o, label: a, hint: u, rules: c } = _(() => t.field, n, () => t.messages), i = {
+    const t = e, n = F(e, "modelValue"), { input: l, kind: s, label: a, hint: r, rules: c } = ee(() => t.field, n, () => t.messages), i = {
       integer: "number",
       number: "number",
       date: "date",
       time: "time",
       datetime: "datetime-local"
-    }, f = m(() => i[o.value] ?? "text"), y = m(() => {
-      switch (o.value) {
+    }, v = f(() => i[s.value] ?? "text"), p = f(() => {
+      switch (s.value) {
         case "integer":
           return 1;
         case "number": {
-          const r = t.field.type === "DECIMAL" ? t.field.parameters?.scale : void 0;
-          return typeof r == "number" ? 10 ** -r : "any";
+          const d = t.field.type === "DECIMAL" ? t.field.parameters?.scale : void 0;
+          return typeof d == "number" ? 10 ** -d : "any";
         }
         case "time":
         case "datetime":
@@ -952,20 +964,20 @@ const vn = A({
         default:
           return;
       }
-    }), d = m(() => t.field.type === "STRING" && typeof t.field.parameters?.length == "number" ? t.field.parameters.length : void 0);
-    return (r, v) => (b(), V(s(_e), {
-      modelValue: s(l),
-      "onUpdate:modelValue": v[0] || (v[0] = (g) => K(l) ? l.value = g : null),
-      type: f.value,
-      step: y.value,
-      counter: d.value,
-      label: s(a),
-      hint: s(u),
-      rules: s(c),
+    }), u = f(() => t.field.type === "STRING" && typeof t.field.parameters?.length == "number" ? t.field.parameters.length : void 0);
+    return (d, y) => (g(), V(o(Qe), {
+      modelValue: o(l),
+      "onUpdate:modelValue": y[0] || (y[0] = (b) => q(l) ? l.value = b : null),
+      type: v.value,
+      step: p.value,
+      counter: u.value,
+      label: o(a),
+      hint: o(r),
+      rules: o(c),
       readonly: e.readonly
     }, null, 8, ["modelValue", "type", "step", "counter", "label", "hint", "rules", "readonly"]));
   }
-}), bn = /* @__PURE__ */ A({
+}), Vn = /* @__PURE__ */ j({
   __name: "ModelTextareaField",
   props: /* @__PURE__ */ N({
     field: {},
@@ -977,25 +989,25 @@ const vn = A({
   }),
   emits: ["update:modelValue"],
   setup(e) {
-    const t = e, n = x(e, "modelValue"), { input: l, kind: o, label: a, hint: u, rules: c } = _(() => t.field, n, () => t.messages);
-    return (i, f) => (b(), V(s(xt), {
-      modelValue: s(l),
-      "onUpdate:modelValue": f[0] || (f[0] = (y) => K(l) ? l.value = y : null),
-      class: $t({ "model-json-field": s(o) !== "longText" }),
-      label: s(a),
-      hint: s(u),
-      rules: s(c),
+    const t = e, n = F(e, "modelValue"), { input: l, kind: s, label: a, hint: r, rules: c } = ee(() => t.field, n, () => t.messages);
+    return (i, v) => (g(), V(o(Ft), {
+      modelValue: o(l),
+      "onUpdate:modelValue": v[0] || (v[0] = (p) => q(l) ? l.value = p : null),
+      class: Vt({ "model-json-field": o(s) !== "longText" }),
+      label: o(a),
+      hint: o(r),
+      rules: o(c),
       readonly: e.readonly,
       "auto-grow": "",
       rows: "3"
     }, null, 8, ["modelValue", "class", "label", "hint", "rules", "readonly"]));
   }
-}), ut = (e, t) => {
+}), dt = (e, t) => {
   const n = e.__vccOpts || e;
-  for (const [l, o] of t)
-    n[l] = o;
+  for (const [l, s] of t)
+    n[l] = s;
   return n;
-}, de = /* @__PURE__ */ ut(bn, [["__scopeId", "data-v-9ba3dee9"]]), dt = /* @__PURE__ */ A({
+}, ue = /* @__PURE__ */ dt(Vn, [["__scopeId", "data-v-9ba3dee9"]]), ct = /* @__PURE__ */ j({
   __name: "ModelField",
   props: /* @__PURE__ */ N({
     field: {},
@@ -1009,56 +1021,56 @@ const vn = A({
   }),
   emits: ["update:modelValue"],
   setup(e) {
-    const t = e, n = x(e, "modelValue"), l = {
+    const t = e, n = F(e, "modelValue"), l = {
       integer: z,
       number: z,
       text: z,
       date: z,
       time: z,
       datetime: z,
-      longText: de,
-      json: de,
-      boolean: sn,
-      enum: ue,
-      multiEnum: ue,
-      tags: ue,
-      object: yn,
-      objectList: gn
-    }, o = rt(() => t.models), a = m(() => U(t.field)), u = m(() => {
-      const i = Ut(t.field);
-      return i !== void 0 ? o.value(i) : void 0;
-    }), c = m(() => {
+      longText: ue,
+      json: ue,
+      boolean: cn,
+      enum: ie,
+      multiEnum: ie,
+      tags: ie,
+      object: bn,
+      objectList: $n
+    }, s = rt(() => t.models), a = f(() => U(t.field)), r = f(() => {
+      const i = Pt(t.field);
+      return i !== void 0 ? s.value(i) : void 0;
+    }), c = f(() => {
       if (a.value !== "unsupported")
-        return (a.value === "object" || a.value === "objectList") && u.value === void 0 ? de : l[a.value];
+        return (a.value === "object" || a.value === "objectList") && r.value === void 0 ? ue : l[a.value];
     });
-    return (i, f) => c.value === void 0 ? (b(), V(s(_e), {
+    return (i, v) => c.value === void 0 ? (g(), V(o(Qe), {
       key: 0,
-      "model-value": s(ge)(e.field, n.value),
-      label: s(D)(e.field),
+      "model-value": o(pe)(e.field, n.value),
+      label: o(D)(e.field),
       hint: e.field.description,
       readonly: ""
-    }, null, 8, ["model-value", "label", "hint"])) : u.value !== void 0 ? (b(), V(G(c.value), {
+    }, null, 8, ["model-value", "label", "hint"])) : r.value !== void 0 ? (g(), V(G(c.value), {
       key: 1,
       modelValue: n.value,
-      "onUpdate:modelValue": f[0] || (f[0] = (y) => n.value = y),
+      "onUpdate:modelValue": v[0] || (v[0] = (p) => n.value = p),
       field: e.field,
-      model: u.value,
+      model: r.value,
       mode: e.mode,
       readonly: e.readonly,
       messages: e.messages
-    }, null, 8, ["modelValue", "field", "model", "mode", "readonly", "messages"])) : (b(), V(G(c.value), {
+    }, null, 8, ["modelValue", "field", "model", "mode", "readonly", "messages"])) : (g(), V(G(c.value), {
       key: 2,
       modelValue: n.value,
-      "onUpdate:modelValue": f[1] || (f[1] = (y) => n.value = y),
+      "onUpdate:modelValue": v[1] || (v[1] = (p) => n.value = p),
       field: e.field,
       readonly: e.readonly,
       messages: e.messages
     }, null, 8, ["modelValue", "field", "readonly", "messages"]));
   }
-}), hn = {
+}), kn = {
   key: 1,
   class: "d-flex ga-2"
-}, Nn = /* @__PURE__ */ A({
+}, jn = /* @__PURE__ */ j({
   __name: "ModelForm",
   props: /* @__PURE__ */ N({
     model: {},
@@ -1077,79 +1089,79 @@ const vn = A({
   }),
   emits: /* @__PURE__ */ N(["submit", "cancel"], ["update:modelValue"]),
   setup(e, { expose: t, emit: n }) {
-    const l = e, o = x(e, "modelValue"), a = n;
+    const l = e, s = F(e, "modelValue"), a = n;
     rt(() => l.models);
-    const u = dn(() => l.components), c = Ve(), i = m(() => Object.keys(c).filter((p) => p.startsWith("field."))), f = m(() => ot(l.model)), y = m(() => ({
-      submit: v,
-      cancel: g,
-      validate: r,
+    const r = fn(() => l.components), c = he(), i = f(() => Object.keys(c).filter((m) => m.startsWith("field."))), v = f(() => ot(l.model)), p = f(() => ({
+      submit: y,
+      cancel: b,
+      validate: d,
       mode: l.mode,
-      record: o.value,
-      submitText: l.submitText ?? f.value.submitText ?? "Save",
-      cancelText: l.cancelText ?? f.value.cancelText ?? "Cancel"
-    })), d = X();
-    async function r() {
-      return (await d.value?.validate())?.valid ?? !1;
+      record: s.value,
+      submitText: l.submitText ?? v.value.submitText ?? "Save",
+      cancelText: l.cancelText ?? v.value.cancelText ?? "Cancel"
+    })), u = X();
+    async function d() {
+      return (await u.value?.validate())?.valid ?? !1;
     }
-    async function v() {
-      await r() && a("submit", o.value);
+    async function y() {
+      await d() && a("submit", s.value);
     }
-    function g() {
+    function b() {
       a("cancel");
     }
-    return J(() => l.mode, (p) => {
-      p === "create" && (o.value = { ...Oe(l.model), ...o.value });
+    return J(() => l.mode, (m) => {
+      m === "create" && (s.value = { ...Me(l.model), ...s.value });
     }, { immediate: !0 }), t({
-      validate: r,
-      resetValidation: () => d.value?.resetValidation()
-    }), (p, E) => (b(), V(s(Nt), {
+      validate: d,
+      resetValidation: () => u.value?.resetValidation()
+    }), (m, O) => (g(), V(o(Nt), {
       ref_key: "form",
-      ref: d,
-      onSubmit: Vt(v, ["prevent"])
+      ref: u,
+      onSubmit: kt(y, ["prevent"])
     }, {
       default: $(() => [
-        M(Ae, {
-          modelValue: o.value,
-          "onUpdate:modelValue": E[0] || (E[0] = (O) => o.value = O),
+        M(we, {
+          modelValue: s.value,
+          "onUpdate:modelValue": O[0] || (O[0] = (x) => s.value = x),
           model: e.model,
           mode: e.mode,
           fields: e.fields,
           exclude: e.exclude,
           messages: e.messages
-        }, ke({ _: 2 }, [
-          s(c).default ? {
+        }, $e({ _: 2 }, [
+          o(c).default ? {
             name: "default",
-            fn: $((O) => [
-              Y(p.$slots, "default", Z(ce(O)))
+            fn: $((x) => [
+              Y(m.$slots, "default", Z(de(x)))
             ]),
             key: "0"
           } : void 0,
-          P(i.value, (O) => ({
-            name: O,
+          P(i.value, (x) => ({
+            name: x,
             fn: $((T) => [
-              Y(p.$slots, O, Z(ce(T)))
+              Y(m.$slots, x, Z(de(T)))
             ])
           }))
         ]), 1032, ["modelValue", "model", "mode", "fields", "exclude", "messages"]),
-        e.mode !== "view" ? Y(p.$slots, "actions", Z(te({ key: 0 }, y.value)), () => [
-          e.hideActions ? I("", !0) : (b(), C(q, { key: 0 }, [
-            f.value.actions !== void 0 ? (b(), V(G(s(u)(f.value.actions)), Z(te({ key: 0 }, y.value)), null, 16)) : (b(), C("div", hn, [
-              M(s(Ft)),
-              M(s(L), {
+        e.mode !== "view" ? Y(m.$slots, "actions", Z(ne({ key: 0 }, p.value)), () => [
+          e.hideActions ? I("", !0) : (g(), C(K, { key: 0 }, [
+            v.value.actions !== void 0 ? (g(), V(G(o(r)(v.value.actions)), Z(ne({ key: 0 }, p.value)), null, 16)) : (g(), C("div", kn, [
+              M(o(wt)),
+              M(o(L), {
                 variant: "text",
-                onClick: g
+                onClick: b
               }, {
                 default: $(() => [
-                  w(j(y.value.cancelText), 1)
+                  E(A(p.value.cancelText), 1)
                 ]),
                 _: 1
               }),
-              M(s(L), {
+              M(o(L), {
                 type: "submit",
                 color: "primary"
               }, {
                 default: $(() => [
-                  w(j(y.value.submitText), 1)
+                  E(A(p.value.submitText), 1)
                 ]),
                 _: 1
               })
@@ -1160,15 +1172,21 @@ const vn = A({
       _: 3
     }, 512));
   }
-}), $n = { class: "model-table-filters d-flex flex-wrap align-center ga-3" }, Vn = {
+}), Sn = /* @__PURE__ */ Symbol("vuetify-bridge list texts");
+function Mn(e) {
+  const t = _(Sn, void 0);
+  return f(() => Qt(o(t), e()));
+}
+const Tn = { class: "model-table-filters d-flex flex-wrap align-center ga-3" }, xn = {
   key: 0,
   class: "d-flex align-center"
-}, kn = /* @__PURE__ */ A({
+}, On = /* @__PURE__ */ j({
   __name: "ModelTableFilters",
   props: /* @__PURE__ */ N({
     model: {},
     filterOptions: {},
-    sortOptions: {}
+    sortOptions: {},
+    texts: {}
   }, {
     filters: { required: !0 },
     filtersModifiers: {},
@@ -1177,76 +1195,76 @@ const vn = A({
   }),
   emits: ["update:filters", "update:sort"],
   setup(e) {
-    const t = e, n = x(e, "filters"), l = x(e, "sort"), o = m(() => t.filterOptions.filter((r) => r.input === "value")), a = m(() => t.filterOptions.filter((r) => r.input === "switch")), u = m(() => t.filterOptions.some((r) => we(r, n.value[r.name])));
-    function c(r, v) {
-      const g = { ...n.value };
-      v == null || v === "" || v === !1 ? delete g[r] : g[r] = v, n.value = g;
+    const t = e, n = Mn(() => t.texts), l = F(e, "filters"), s = F(e, "sort"), a = f(() => t.filterOptions.filter((y) => y.input === "value")), r = f(() => t.filterOptions.filter((y) => y.input === "switch")), c = f(() => t.filterOptions.some((y) => Ne(y, l.value[y.name])));
+    function i(y, b) {
+      const m = { ...l.value };
+      b == null || b === "" || b === !1 ? delete m[y] : m[y] = b, l.value = m;
     }
-    const i = m(() => t.sortOptions.find((r) => r.key === l.value[0]?.key)), f = m(() => t.sortOptions.map((r) => ({ title: Xt(t.model, r), value: r.key })));
-    function y(r) {
-      const v = t.sortOptions.find((g) => g.key === r);
-      l.value = v !== void 0 ? [{ key: v.key, order: v.directions[0] }] : [];
+    const v = f(() => t.sortOptions.find((y) => y.key === s.value[0]?.key)), p = f(() => t.sortOptions.map((y) => ({ title: en(t.model, y, n.value), value: y.key })));
+    function u(y) {
+      const b = t.sortOptions.find((m) => m.key === y);
+      s.value = b !== void 0 ? [{ key: b.key, order: b.directions[0] }] : [];
     }
     function d() {
-      const [r, ...v] = l.value;
-      l.value = [{ key: r.key, order: r.order === "asc" ? "desc" : "asc" }, ...v];
+      const [y, ...b] = s.value;
+      s.value = [{ key: y.key, order: y.order === "asc" ? "desc" : "asc" }, ...b];
     }
-    return (r, v) => (b(), C("div", $n, [
-      (b(!0), C(q, null, P(o.value, (g) => (b(), V(dt, {
-        key: g.name,
-        field: s(Qt)(e.model, g),
-        "model-value": n.value[g.name] ?? null,
+    return (y, b) => (g(), C("div", Tn, [
+      (g(!0), C(K, null, P(a.value, (m) => (g(), V(ct, {
+        key: m.name,
+        field: o(tn)(e.model, m, o(n)),
+        "model-value": l.value[m.name] ?? null,
         class: "model-table-filter",
         density: "compact",
         variant: "outlined",
         "hide-details": "",
         clearable: "",
-        "onUpdate:modelValue": (p) => c(g.name, p)
+        "onUpdate:modelValue": (O) => i(m.name, O)
       }, null, 8, ["field", "model-value", "onUpdate:modelValue"]))), 128)),
-      (b(!0), C(q, null, P(a.value, (g) => (b(), V(s(We), {
-        key: g.name,
-        label: s(at)(e.model, g),
-        "model-value": n.value[g.name] === !0,
+      (g(!0), C(K, null, P(r.value, (m) => (g(), V(o(He), {
+        key: m.name,
+        label: o(at)(e.model, m, o(n)),
+        "model-value": l.value[m.name] === !0,
         class: "flex-grow-0",
         density: "compact",
         "hide-details": "",
-        "onUpdate:modelValue": (p) => c(g.name, p === !0)
+        "onUpdate:modelValue": (O) => i(m.name, O === !0)
       }, null, 8, ["label", "model-value", "onUpdate:modelValue"]))), 128)),
-      e.sortOptions.length > 0 ? (b(), C("div", Vn, [
-        M(s(Qe), {
-          "model-value": i.value?.key ?? null,
-          items: f.value,
-          label: "Sort by",
+      e.sortOptions.length > 0 ? (g(), C("div", xn, [
+        M(o(Xe), {
+          "model-value": v.value?.key ?? null,
+          items: p.value,
+          label: o(n).sortBy,
           class: "model-table-filter",
           density: "compact",
           variant: "outlined",
           "hide-details": "",
           clearable: "",
-          "onUpdate:modelValue": y
-        }, null, 8, ["model-value", "items"]),
-        i.value !== void 0 && i.value.directions.length > 1 ? (b(), V(s(L), {
+          "onUpdate:modelValue": u
+        }, null, 8, ["model-value", "items", "label"]),
+        v.value !== void 0 && v.value.directions.length > 1 ? (g(), V(o(L), {
           key: 0,
-          icon: l.value[0].order === "asc" ? "$sortAsc" : "$sortDesc",
-          "aria-label": l.value[0].order === "asc" ? "Ascending" : "Descending",
+          icon: s.value[0].order === "asc" ? "$sortAsc" : "$sortDesc",
+          "aria-label": s.value[0].order === "asc" ? o(n).ascending : o(n).descending,
           variant: "text",
           size: "small",
           onClick: d
         }, null, 8, ["icon", "aria-label"])) : I("", !0)
       ])) : I("", !0),
-      u.value ? (b(), V(s(L), {
+      c.value ? (g(), V(o(L), {
         key: 1,
         variant: "text",
         size: "small",
-        onClick: v[0] || (v[0] = (g) => n.value = {})
+        onClick: b[0] || (b[0] = (m) => l.value = {})
       }, {
-        default: $(() => [...v[1] || (v[1] = [
-          w("Clear filters", -1)
-        ])]),
+        default: $(() => [
+          E(A(o(n).clearFilters), 1)
+        ]),
         _: 1
       })) : I("", !0)
     ]));
   }
-}), Sn = /* @__PURE__ */ ut(kn, [["__scopeId", "data-v-fe979876"]]), Mn = { class: "model-table" }, Fn = /* @__PURE__ */ A({
+}), Fn = /* @__PURE__ */ dt(On, [["__scopeId", "data-v-9d6af9eb"]]), Nn = { class: "model-table" }, Cn = /* @__PURE__ */ j({
   inheritAttrs: !1,
   __name: "ModelTable",
   props: /* @__PURE__ */ N({
@@ -1259,7 +1277,8 @@ const vn = A({
     itemsLength: {},
     functions: {},
     predicates: {},
-    filterBar: { type: Boolean, default: !0 }
+    filterBar: { type: Boolean, default: !0 },
+    texts: {}
   }, {
     filters: { default: () => ({}) },
     filtersModifiers: {},
@@ -1272,81 +1291,82 @@ const vn = A({
   }),
   emits: /* @__PURE__ */ N(["update:query"], ["update:filters", "update:sort", "update:page", "update:itemsPerPage"]),
   setup(e, { emit: t }) {
-    const n = e, l = x(e, "filters"), o = x(e, "sort"), a = x(e, "page"), u = x(e, "itemsPerPage"), c = t, i = Ve(), f = /* @__PURE__ */ new Set(["integer", "number"]), y = /* @__PURE__ */ new Set(["json", "object", "objectList", "tags", "multiEnum", "unsupported"]), d = m(() => nt(n.model, n.fields, n.exclude)), r = m(() => Wt(n.model)), v = m(() => n.itemsLength !== void 0), g = m(() => r.value ? lt(n.model) : []), p = m(() => r.value ? Fe(n.model) : []), E = m(() => new Set(g.value.map((h) => h.field).filter(Boolean))), O = m(() => new Set(d.value.map((h) => h.name))), T = (h) => g.value.find((k) => k.key === h) ?? g.value.find((k) => k.field === h), F = m(() => g.value.filter((h) => h.field === void 0 || !O.value.has(h.field) ? !0 : h.key !== T(h.field)?.key)), ct = m(() => d.value.map((h) => {
+    const n = e, l = F(e, "filters"), s = F(e, "sort"), a = F(e, "page"), r = F(e, "itemsPerPage"), c = t, i = he(), v = /* @__PURE__ */ new Set(["integer", "number"]), p = /* @__PURE__ */ new Set(["json", "object", "objectList", "tags", "multiEnum", "unsupported"]), u = f(() => nt(n.model, n.fields, n.exclude)), d = f(() => _t(n.model)), y = f(() => n.itemsLength !== void 0), b = f(() => d.value ? st(n.model) : []), m = f(() => d.value ? Fe(n.model) : []), O = f(() => new Set(b.value.map((h) => h.field).filter(Boolean))), x = f(() => new Set(u.value.map((h) => h.name))), T = (h) => b.value.find((k) => k.key === h) ?? b.value.find((k) => k.field === h), w = f(() => b.value.filter((h) => h.field === void 0 || !x.value.has(h.field) ? !0 : h.key !== T(h.field)?.key)), mt = f(() => u.value.map((h) => {
       const k = U(h);
       return {
         title: D(h),
         key: h.name,
-        align: f.has(k) ? "end" : "start",
-        sortable: r.value ? E.value.has(h.name) : !y.has(k)
+        align: v.has(k) ? "end" : "start",
+        sortable: d.value ? O.value.has(h.name) : !p.has(k)
       };
     }));
-    function mt(h, k) {
+    function ft(h, k) {
       if (k === void 0) return h.directions[0];
       const S = k === "asc" ? "desc" : "asc";
       return h.directions.includes(S) ? S : void 0;
     }
-    const Ee = m({
-      get: () => o.value.map((h) => {
+    const Ae = f({
+      get: () => s.value.map((h) => {
         const k = ae(n.model, h.key)?.field;
-        return k !== void 0 && O.value.has(k) ? { key: k, order: h.order } : h;
+        return k !== void 0 && x.value.has(k) ? { key: k, order: h.order } : h;
       }),
       set: (h) => {
-        o.value = h.flatMap((k) => {
+        s.value = h.flatMap((k) => {
           const S = T(k.key);
           if (S === void 0) return [k];
-          const B = o.value.find((ht) => ae(n.model, ht.key)?.field === k.key), De = mt(S, B?.order);
-          return De === void 0 ? [] : [{ key: k.key, order: De }];
+          const B = s.value.find(($t) => ae(n.model, $t.key)?.field === k.key), Ie = ft(S, B?.order);
+          return Ie === void 0 ? [] : [{ key: k.key, order: Ie }];
         });
       }
-    }), je = m(() => ({ functions: n.functions, predicates: n.predicates })), Ce = m(() => tn(n.model, n.items, l.value, je.value)), Ie = m(() => nn(n.model, Ce.value, o.value, je.value)), ft = m(() => u.value <= 0 ? Ie.value : Ie.value.slice((a.value - 1) * u.value, a.value * u.value)), vt = m(() => !r.value || v.value ? n.items : ft.value), yt = m(() => r.value && !v.value ? Ce.value.length : n.itemsLength);
+    }), Ee = f(() => ({ functions: n.functions, predicates: n.predicates })), je = f(() => sn(n.model, n.items, l.value, Ee.value)), Ce = f(() => an(n.model, je.value, s.value, Ee.value)), vt = f(() => r.value <= 0 ? Ce.value : Ce.value.slice((a.value - 1) * r.value, a.value * r.value)), yt = f(() => !d.value || y.value ? n.items : vt.value), pt = f(() => d.value && !y.value ? je.value.length : n.itemsLength);
     J(l, () => {
       a.value = 1;
-    }, { deep: !0 }), J([r, v, o, l, a, u], () => {
-      r.value && v.value && c("update:query", an(n.model, { sort: o.value, filters: l.value, page: a.value, itemsPerPage: u.value }));
+    }, { deep: !0 }), J([d, y, s, l, a, r], () => {
+      d.value && y.value && c("update:query", rn(n.model, { sort: s.value, filters: l.value, page: a.value, itemsPerPage: r.value }));
     }, { immediate: !0, deep: !0 });
-    const pt = m(() => n.itemKey ?? Rt(n.model) ?? "id"), gt = m(() => new Set(d.value.map((h) => `item.${h.name}`))), bt = m(() => Object.keys(i).filter((h) => !gt.value.has(h)));
-    return (h, k) => (b(), C("div", Mn, [
-      r.value && e.filterBar && (p.value.length > 0 || F.value.length > 0) ? (b(), V(Sn, {
+    const gt = f(() => n.itemKey ?? Bt(n.model) ?? "id"), bt = f(() => new Set(u.value.map((h) => `item.${h.name}`))), ht = f(() => Object.keys(i).filter((h) => !bt.value.has(h)));
+    return (h, k) => (g(), C("div", Nn, [
+      d.value && e.filterBar && (m.value.length > 0 || w.value.length > 0) ? (g(), V(Fn, {
         key: 0,
         filters: l.value,
         "onUpdate:filters": k[0] || (k[0] = (S) => l.value = S),
-        sort: o.value,
-        "onUpdate:sort": k[1] || (k[1] = (S) => o.value = S),
+        sort: s.value,
+        "onUpdate:sort": k[1] || (k[1] = (S) => s.value = S),
         model: e.model,
-        "filter-options": p.value,
-        "sort-options": F.value,
+        "filter-options": m.value,
+        "sort-options": w.value,
+        texts: e.texts,
         class: "mb-2"
-      }, null, 8, ["filters", "sort", "model", "filter-options", "sort-options"])) : I("", !0),
-      (b(), V(G(r.value || e.itemsLength !== void 0 ? s(wt) : s(At)), te(h.$attrs, {
+      }, null, 8, ["filters", "sort", "model", "filter-options", "sort-options", "texts"])) : I("", !0),
+      (g(), V(G(d.value || e.itemsLength !== void 0 ? o(At) : o(Et)), ne(h.$attrs, {
         page: a.value,
         "onUpdate:page": k[2] || (k[2] = (S) => a.value = S),
-        "items-per-page": u.value,
-        "onUpdate:itemsPerPage": k[3] || (k[3] = (S) => u.value = S),
-        headers: ct.value,
-        items: vt.value,
-        "item-value": pt.value,
-        "items-length": yt.value
-      }, kt(r.value ? { "update:sortBy": (S) => {
-        Ee.value = S;
+        "items-per-page": r.value,
+        "onUpdate:itemsPerPage": k[3] || (k[3] = (S) => r.value = S),
+        headers: mt.value,
+        items: yt.value,
+        "item-value": gt.value,
+        "items-length": pt.value
+      }, St(d.value ? { "update:sortBy": (S) => {
+        Ae.value = S;
       } } : {}), {
-        "sort-by": r.value ? Ee.value : void 0
-      }), ke({ _: 2 }, [
-        P(d.value, (S) => ({
+        "sort-by": d.value ? Ae.value : void 0
+      }), $e({ _: 2 }, [
+        P(u.value, (S) => ({
           name: `item.${S.name}`,
           fn: $((B) => [
-            Y(h.$slots, `item.${S.name}`, te(B, {
+            Y(h.$slots, `item.${S.name}`, ne(B, {
               field: S,
-              formatted: s(ge)(S, B.value, e.locale)
+              formatted: o(pe)(S, B.value, e.locale)
             }), () => [
-              w(j(s(ge)(S, B.value, e.locale)), 1)
+              E(A(o(pe)(S, B.value, e.locale)), 1)
             ])
           ])
         })),
-        P(bt.value, (S) => ({
+        P(ht.value, (S) => ({
           name: S,
           fn: $((B) => [
-            Y(h.$slots, S, Z(ce(B ?? {})))
+            Y(h.$slots, S, Z(de(B ?? {})))
           ])
         }))
       ]), 1040, ["page", "items-per-page", "headers", "items", "item-value", "items-length", "sort-by"]))
@@ -1354,61 +1374,65 @@ const vn = A({
   }
 });
 export {
-  he as FormComponentsKey,
-  et as INTEGER_RANGES,
-  sn as ModelBooleanField,
-  dt as ModelField,
-  Ae as ModelFields,
-  Nn as ModelForm,
-  vn as ModelFormField,
-  un as ModelInputControl,
-  yn as ModelObjectField,
-  gn as ModelObjectListField,
-  ue as ModelSelectField,
-  Fn as ModelTable,
-  Sn as ModelTableFilters,
+  ge as FormComponentsKey,
+  _e as INTEGER_RANGES,
+  Sn as ListTextsKey,
+  cn as ModelBooleanField,
+  ct as ModelField,
+  we as ModelFields,
+  jn as ModelForm,
+  gn as ModelFormField,
+  mn as ModelInputControl,
+  bn as ModelObjectField,
+  $n as ModelObjectListField,
+  ie as ModelSelectField,
+  Cn as ModelTable,
+  Fn as ModelTableFilters,
   z as ModelTextField,
-  de as ModelTextareaField,
-  Ge as ModelsKey,
-  Be as defaultMessages,
-  Oe as emptyRecord,
-  Me as enumValues,
+  ue as ModelTextareaField,
+  Je as ModelsKey,
+  Xt as defaultListTexts,
+  Re as defaultMessages,
+  Me as emptyRecord,
+  ke as enumValues,
   R as fieldConstraints,
   U as fieldKind,
   D as fieldLabel,
-  Ne as fieldRules,
-  Qt as filterField,
+  xe as fieldRules,
+  tn as filterField,
   at as filterLabel,
-  tn as filterRows,
-  on as formField,
+  sn as filterRows,
+  un as formField,
   ot as formOf,
   oe as formOptions,
-  ge as formatValue,
-  pe as fromInput,
-  Wt as hasListOptions,
-  se as humanize,
-  Jt as inputRules,
-  Pt as isEditable,
+  pe as formatValue,
+  ye as fromInput,
+  _t as hasListOptions,
+  et as humanize,
+  Gt as inputRules,
+  Rt as isEditable,
   Q as isEmpty,
-  we as isFilterOn,
-  Te as isRequired,
+  Ne as isFilterOn,
+  Se as isRequired,
   tt as isVisible,
   Fe as listFilterOptions,
-  an as listQuery,
-  lt as listSortOptions,
-  Rt as primaryKeyField,
-  Zt as recordErrors,
-  Ut as referencedModel,
-  xe as resolveMessages,
+  rn as listQuery,
+  st as listSortOptions,
+  Bt as primaryKeyField,
+  Ht as recordErrors,
+  Pt as referencedModel,
+  Qt as resolveListTexts,
+  Te as resolveMessages,
   nt as selectFields,
-  Xt as sortLabel,
+  en as sortLabel,
   ae as sortOptionOf,
-  ln as sortParameter,
-  nn as sortRows,
-  Re as toInput,
-  Ye as toResolver,
-  _ as useFieldInput,
-  cn as useFormComponents,
-  fn as useFormFields,
+  on as sortParameter,
+  an as sortRows,
+  Pe as toInput,
+  ze as toResolver,
+  ee as useFieldInput,
+  vn as useFormComponents,
+  pn as useFormFields,
+  Mn as useListTexts,
   rt as useModels
 };

@@ -1,10 +1,12 @@
 import type { FilterOption, SortOption } from 'model-algebra-common';
-import { type ModelLike, type SortItem } from '../schema';
+import { type ListTexts, type ModelLike, type SortItem } from '../schema';
 type __VLS_Props = {
     model: ModelLike;
     filterOptions: FilterOption[];
     /** Sort orders to choose from, besides sorting by columns. */
     sortOptions: SortOption[];
+    /** Overrides of the texts, e.g. in another language; see ListTextsKey for all tables. */
+    texts?: Partial<ListTexts>;
 };
 type __VLS_ModelProps = {
     'filters': Record<string, unknown>;

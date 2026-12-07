@@ -50,6 +50,17 @@ describe('labels', () => {
         ]);
     });
 
+    it('use the words of the texts given', () => {
+        const names: Record<string, string> = { caseless: 'без регістру', prefix: 'починається з', adults: 'повнолітні', byAgeName: 'за віком' };
+        const texts = { name: (name: string) => names[name] ?? name };
+        expect(sortLabel(person, listSortOptions(person)[1], texts)).toBe('Last name: без регістру');
+        expect(sortLabel(person, listSortOptions(person)[3], texts)).toBe('За віком');
+        const filters = listFilterOptions(person);
+        expect(filterLabel(person, filters[1], texts)).toBe('Last name: починається з');
+        expect(filterLabel(person, filters.find(o => o.name === 'adults')!, texts)).toBe('Повнолітні');
+        expect(filterField(person, filters[1], texts).label).toBe('Last name: починається з');
+    });
+
     it('come from the label of the field when it has one', () => {
         const model: ModelLike = { metadata: { name: 'A' }, fields: [{ name: 'a', type: 'INT32', label: 'Amount', sortable: true, filterable: { op: '<' } }] };
         expect(sortLabel(model, listSortOptions(model)[0])).toBe('Amount');

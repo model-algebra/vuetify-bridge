@@ -13,16 +13,31 @@ export interface ListFunctions {
     predicates?: Record<string, (...args: any[]) => boolean>;
 }
 type Row = Record<string, unknown>;
+/** Texts of lists: of the filter bar, and the names of sort and filter definitions as words. */
+export interface ListTexts {
+    sortBy: string;
+    ascending: string;
+    descending: string;
+    clearFilters: string;
+    /**
+     * A name the model gives as words: of a definition or predicate after a colon ("Last name: caseless"), in lower
+     * case; of a sort order or filter of the model ("By name", "Adults"), capitalized here.
+     */
+    name(name: string): string;
+}
+export declare const defaultListTexts: ListTexts;
+/** The texts with the overrides given, in order. */
+export declare function resolveListTexts(...overrides: Array<Partial<ListTexts> | undefined>): ListTexts;
 /** Whether the model says how its records can be sorted or filtered. */
 export declare function hasListOptions(model: ModelLike): boolean;
 export declare const listSortOptions: (model: ModelLike) => SortOption[];
 export declare const listFilterOptions: (model: ModelLike) => FilterOption[];
 /** Label of a sort key: "Last name", "Last name: caseless", "By name". */
-export declare function sortLabel(model: ModelLike, option: SortOption): string;
+export declare function sortLabel(model: ModelLike, option: SortOption, texts?: Partial<ListTexts>): string;
 /** Label of a filter: "Age ≥", "Last name: prefix", "Email: is blank", "Ends at ≥ Starts at", "Adults". */
-export declare function filterLabel(model: ModelLike, option: FilterOption): string;
+export declare function filterLabel(model: ModelLike, option: FilterOption, texts?: Partial<ListTexts>): string;
 /** The field of the control in which the user gives the value of a filter: of the field's type, or of the argument's. */
-export declare function filterField(model: ModelLike, option: FilterOption): FieldLike;
+export declare function filterField(model: ModelLike, option: FilterOption, texts?: Partial<ListTexts>): FieldLike;
 /** Whether the filter is on: a switch set to true, or a value given. */
 export declare function isFilterOn(option: FilterOption, value: unknown): boolean;
 /** The rows the filters that are on keep. */

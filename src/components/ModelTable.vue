@@ -7,7 +7,7 @@ import type { SortOption } from 'model-algebra-common'
 import ModelTableFilters from './ModelTableFilters.vue'
 import {
     fieldKind, fieldLabel, filterRows, formatValue, hasListOptions, listFilterOptions, listQuery, listSortOptions,
-    primaryKeyField, selectFields, sortOptionOf, sortRows, type ListFunctions, type ModelLike, type SortItem,
+    primaryKeyField, selectFields, sortOptionOf, sortRows, type ListFunctions, type ListTexts, type ModelLike, type SortItem,
 } from '../schema'
 
 defineOptions({ inheritAttrs: false })
@@ -30,6 +30,8 @@ const props = withDefaults(defineProps<{
     predicates?: ListFunctions['predicates']
     /** Show controls for filters and sort orders above the table, when the model has any (default: true). */
     filterBar?: boolean
+    /** Texts of the filter bar, e.g. in another language; see ListTextsKey for all tables. */
+    texts?: Partial<ListTexts>
 }>(), {
     filterBar: true,
 })
@@ -144,6 +146,7 @@ const otherSlots = computed(() => Object.keys(slots).filter(name => !cellSlots.v
             :model="model"
             :filter-options="filterOptions"
             :sort-options="extraSortOptions"
+            :texts="texts"
             class="mb-2"
         />
         <component

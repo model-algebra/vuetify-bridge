@@ -32,6 +32,34 @@ const words = (name: string) => {
     return text.charAt(0).toLowerCase() + text.slice(1);
 };
 
+/** Texts of lists: of the filter bar, and the names of sort and filter definitions as words. */
+export interface ListTexts {
+    sortBy: string;
+    ascending: string;
+    descending: string;
+    clearFilters: string;
+    /**
+     * A name the model gives as words: of a definition or predicate after a colon ("Last name: caseless"), in lower
+     * case; of a sort order or filter of the model ("By name", "Adults"), capitalized here.
+     */
+    name(name: string): string;
+}
+
+export const defaultListTexts: ListTexts = {
+    sortBy: 'Sort by',
+    ascending: 'Ascending',
+    descending: 'Descending',
+    clearFilters: 'Clear filters',
+    name: words,
+};
+
+/** The texts with the overrides given, in order. */
+export function resolveListTexts(...overrides: Array<Partial<ListTexts> | undefined>): ListTexts {
+    return Object.assign({}, defaultListTexts, ...overrides.filter(o => o !== undefined));
+}
+
+const capitalized = (text: string) => text.charAt(0).toUpperCase() + text.slice(1);
+
 /** Whether the model says how its records can be sorted or filtered. */
 export function hasListOptions(model: ModelLike): boolean {
     return model.fields.some(field => field.sortable !== undefined || field.filterable !== undefined)
@@ -46,18 +74,20 @@ function field(model: ModelLike, name: string): FieldLike {
 }
 
 /** Label of a sort key: "Last name", "Last name: caseless", "By name". */
-export function sortLabel(model: ModelLike, option: SortOption): string {
-    if (option.field === undefined) return humanize(option.key);
+export function sortLabel(model: ModelLike, option: SortOption, texts?: Partial<ListTexts>): string {
+    const name = texts?.name ?? words;
+    if (option.field === undefined) return capitalized(name(option.key));
     const label = fieldLabel(field(model, option.field));
-    return option.definitionName === '' ? label : `${label}: ${words(option.definitionName!)}`;
+    return option.definitionName === '' ? label : `${label}: ${name(option.definitionName!)}`;
 }
 
 /** Label of a filter: "Age ≥", "Last name: prefix", "Email: is blank", "Ends at ≥ Starts at", "Adults". */
-export function filterLabel(model: ModelLike, option: FilterOption): string {
-    if (option.scope === 'model') return humanize(option.name);
+export function filterLabel(model: ModelLike, option: FilterOption, texts?: Partial<ListTexts>): string {
+    const name = texts?.name ?? words;
+    if (option.scope === 'model') return capitalized(name(option.name));
     const label = fieldLabel(field(model, option.field!));
-    const named = option.definitionName !== '' ? `${label}: ${words(option.definitionName)}` : label;
-    if (option.predicate !== undefined) return option.definitionName !== '' ? named : `${label}: ${words(option.predicate)}`;
+    const named = option.definitionName !== '' ? `${label}: ${name(option.definitionName)}` : label;
+    if (option.predicate !== undefined) return option.definitionName !== '' ? named : `${label}: ${name(option.predicate)}`;
     const op = option.op === '=' && option.input === 'value' ? '' : ` ${OP_SYMBOLS[option.op!]}`;
     if (option.input === 'value') return `${named}${op}`;
     if (option.definitionName !== '') return named;
@@ -66,11 +96,11 @@ export function filterLabel(model: ModelLike, option: FilterOption): string {
 }
 
 /** The field of the control in which the user gives the value of a filter: of the field's type, or of the argument's. */
-export function filterField(model: ModelLike, option: FilterOption): FieldLike {
+export function filterField(model: ModelLike, option: FilterOption, texts?: Partial<ListTexts>): FieldLike {
     const type = option.valueType === 'field' || option.valueType === undefined ? field(model, option.field!) : option.valueType;
     return {
         name: option.name,
-        label: filterLabel(model, option),
+        label: filterLabel(model, option, texts),
         type: type.type,
         ...(type.parameters !== undefined ? { parameters: type.parameters } : {}),
     };
