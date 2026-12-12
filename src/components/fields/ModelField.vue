@@ -1,15 +1,18 @@
 <script setup lang="ts">
-// Control for a model field, chosen by the kind of the field
+// Control for a model field, chosen by the kind of the field; foreign keys pick the referenced record when the app
+// provides where the records come from (ReferencesKey)
 import { computed, type Component } from 'vue'
 import { VTextField } from 'vuetify/components'
 import { useModels } from '../../composables/useModels'
+import { useReferences } from '../../composables/useReferences'
 import {
-    fieldKind, fieldLabel, formatValue, referencedModel,
+    fieldKind, fieldLabel, foreignKeyOf, formatValue, referencedModel,
     type FieldKind, type FormMode, type ModelsOption,
 } from '../../schema'
 import ModelBooleanField from './ModelBooleanField.vue'
 import ModelObjectField from './ModelObjectField.vue'
 import ModelObjectListField from './ModelObjectListField.vue'
+import ModelReferenceField from './ModelReferenceField.vue'
 import ModelSelectField from './ModelSelectField.vue'
 import ModelTextField from './ModelTextField.vue'
 import ModelTextareaField from './ModelTextareaField.vue'
@@ -41,6 +44,7 @@ const CONTROLS: Record<Exclude<FieldKind, 'unsupported'>, Component> = {
 }
 
 const resolve = useModels(() => props.models)
+const references = useReferences()
 
 const kind = computed(() => fieldKind(props.field))
 
@@ -50,6 +54,7 @@ const referenced = computed(() => {
     return name !== undefined ? resolve.value(name) : undefined
 })
 const control = computed(() => {
+    if (references !== undefined && foreignKeyOf(props.field) !== undefined) return ModelReferenceField
     if (kind.value === 'unsupported') return undefined
     if ((kind.value === 'object' || kind.value === 'objectList') && referenced.value === undefined)
         return ModelTextareaField

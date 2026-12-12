@@ -41,6 +41,13 @@ export declare function fieldConstraints(field: FieldLike): Record<string, any>;
 export declare function enumValues(field: FieldLike): string[] | undefined;
 /** The kind of control for the field, from its type and enum constraint. */
 export declare function fieldKind(field: FieldLike): FieldKind;
+/** The record a foreign key field refers to: the referenced model and its field. */
+export interface ForeignKey {
+    ref: string;
+    field: string;
+}
+/** The foreign key of the field, from its foreignKey constraint, if it has one. */
+export declare function foreignKeyOf(field: FieldLike): ForeignKey | undefined;
 /** Name of the model referenced by an OBJECT field or by the items of an ARRAY of OBJECT. */
 export declare function referencedModel(field: FieldLike): string | undefined;
 /** Label of the field: its label, or its name as words ("firstName" becomes "First name"). */

@@ -76,6 +76,20 @@ describe('filter fields', () => {
         expect(filterField(person, options.older)).toEqual({ name: 'older', label: 'Older', type: 'INT32' });
     });
 
+    it('keep the foreign key of a field compared for equality, and nothing else of its constraints', () => {
+        const model: ModelLike = {
+            metadata: { name: 'Incident' },
+            fields: [{
+                name: 'cityId', type: 'INT64', label: 'City',
+                constraints: { nullable: false, foreignKey: { ref: 'City', field: 'id', onDelete: 'cascade' } },
+                filterable: { ops: ['=', '>='] },
+            }],
+        };
+        const options = Object.fromEntries(listFilterOptions(model).map(o => [o.op, o]));
+        expect(filterField(model, options['='])).toMatchObject({ type: 'INT64', constraints: { foreignKey: { ref: 'City', field: 'id' } } });
+        expect(filterField(model, options['>=']).constraints).toBeUndefined();
+    });
+
     it('are on when switched on or given a value', () => {
         const [equals] = listFilterOptions(person);
         const active = listFilterOptions(person).find(o => o.name === 'status.active')!;

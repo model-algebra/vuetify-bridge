@@ -1,5 +1,5 @@
 import { filterOptions, sortOptions, type FilterOption, type Op, type SortOption } from "model-algebra-common";
-import { fieldLabel, humanize, type FieldLike, type ModelLike } from "./field";
+import { fieldLabel, foreignKeyOf, humanize, type FieldLike, type ModelLike } from "./field";
 import { isEmpty } from "./convert";
 
 /*
@@ -97,12 +97,16 @@ export function filterLabel(model: ModelLike, option: FilterOption, texts?: Part
 
 /** The field of the control in which the user gives the value of a filter: of the field's type, or of the argument's. */
 export function filterField(model: ModelLike, option: FilterOption, texts?: Partial<ListTexts>): FieldLike {
+    const ofField = option.valueType === 'field' || option.valueType === undefined;
     const type = option.valueType === 'field' || option.valueType === undefined ? field(model, option.field!) : option.valueType;
+    // A foreign key compared for equality is chosen among the referenced records, as in forms
+    const key = ofField && (option.op === '=' || option.op === '!=') ? foreignKeyOf(field(model, option.field!)) : undefined;
     return {
         name: option.name,
         label: filterLabel(model, option, texts),
         type: type.type,
         ...(type.parameters !== undefined ? { parameters: type.parameters } : {}),
+        ...(key !== undefined ? { constraints: { foreignKey: key } } : {}),
     };
 }
 

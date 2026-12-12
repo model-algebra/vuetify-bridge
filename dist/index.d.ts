@@ -5,6 +5,7 @@ export { default as ModelBooleanField } from './components/fields/ModelBooleanFi
 export { default as ModelSelectField } from './components/fields/ModelSelectField.vue';
 export { default as ModelObjectField } from './components/fields/ModelObjectField.vue';
 export { default as ModelObjectListField } from './components/fields/ModelObjectListField.vue';
+export { default as ModelReferenceField } from './components/fields/ModelReferenceField.vue';
 export type { FieldControlProps, ObjectControlProps } from './components/fields/types';
 export { default as ModelFields } from './components/ModelFields.vue';
 export { default as ModelForm } from './components/ModelForm.vue';
@@ -16,6 +17,8 @@ export { useFieldInput } from './composables/useFieldInput';
 export { useModels, ModelsKey } from './composables/useModels';
 export { useListTexts, ListTextsKey } from './composables/useListTexts';
 export { useFormFields } from './composables/useFormFields';
+export { useReferences, ReferencesKey } from './composables/useReferences';
+export type { ReferenceItem, ReferenceSource } from './composables/useReferences';
 export { FormComponentsKey, useFormComponents } from './composables/useFormComponents';
 export type { FormComponents } from './composables/useFormComponents';
 export type { FormFields } from './composables/useFormFields';

@@ -113,6 +113,20 @@ export function fieldKind(field: FieldLike): FieldKind {
     return scalarKind(field);
 }
 
+/** The record a foreign key field refers to: the referenced model and its field. */
+export interface ForeignKey {
+    ref: string;
+    field: string;
+}
+
+/** The foreign key of the field, from its foreignKey constraint, if it has one. */
+export function foreignKeyOf(field: FieldLike): ForeignKey | undefined {
+    const constraints = fieldConstraints(field);
+    const key = constraints.foreignKey ?? constraints.foreign_key;
+    if (typeof key?.ref !== 'string') return undefined;
+    return { ref: key.ref, field: typeof key.field === 'string' ? key.field : 'id' };
+}
+
 /** Name of the model referenced by an OBJECT field or by the items of an ARRAY of OBJECT. */
 export function referencedModel(field: FieldLike): string | undefined {
     const typed: TypeDescriptor | undefined = field.type === 'ARRAY' ? field.parameters?.items : field;

@@ -82,9 +82,32 @@ The control is chosen by field type:
 | `ARRAY` of `OBJECT` | list of sub-forms |
 | `JSON`, `UNION`, other `ARRAY`s | JSON textarea |
 | `BYTES` | read-only |
+| a field with a `foreignKey` constraint, when the app provides `ReferencesKey` | combobox of the referenced records, see [References](#references) |
 
 The controls for each kind are also exported: `ModelTextField`, `ModelTextareaField`, `ModelBooleanField`,
-`ModelSelectField`, `ModelObjectField`, `ModelObjectListField`.
+`ModelSelectField`, `ModelObjectField`, `ModelObjectListField`, `ModelReferenceField`.
+
+#### References
+
+A foreign key holds the key of a record of another model, e.g. `cityId`. The library can't read those records
+itself, so the app says where they come from by providing a `ReferenceSource`:
+
+```ts
+import { ReferencesKey, type ReferenceSource } from 'vuetify-bridge'
+
+const references: ReferenceSource = {
+    // Records of key.ref matching the typed text; the first ones when the text is empty
+    search: async (key, text) => (await api.list(key.ref, { name: text, limit: 30 })).map(r => ({ value: r.id, title: r.name })),
+    // The record with the value, to show its title; undefined if it can't be read
+    get: async (key, value) => { const r = await api.get(key.ref, value); return r && { value: r.id, title: r.name } },
+}
+app.provide(ReferencesKey, references)
+```
+
+With it, every field with a `foreignKey` constraint is chosen in a combobox (`ModelReferenceField`): it lists the
+referenced records, searches them as the user types (after a `debounce` of 250 ms), stores the key and shows the
+title of the chosen record, or `#key` when `get` finds nothing. The same control is used for the filters of
+`ModelTable` that compare a foreign key with `=` or `!=`. Without a source, foreign keys are typed as values.
 
 #### Values
 
@@ -309,7 +332,8 @@ A model that declares `sortable` or `filterable` fields, `sortings` or `filters`
   click reverses the direction, and the one after that leaves the column unsorted. A column that sorts one way only
   is unsorted by the second click.
 - A filter bar above the table has a control for each filter: a field of the field's type (or of the argument's type)
-  for filters that take a value, a checkbox for filters that are only switched on. Its "Sort by" choice offers the
+  for filters that take a value (a combobox of the referenced records for a foreign key compared with `=` or `!=`,
+  see [References](#references)), a checkbox for filters that are only switched on. Its "Sort by" choice offers the
   sort orders of the model, the named definitions of fields other than the one their column sorts by, and sortable
   fields without columns. The column of a sort order is marked as sorted, whichever definition sorts it.
 - Functions and predicates are looked up by name in the `functions` and `predicates` props:
@@ -363,7 +387,8 @@ The logic behind the components is exported for use in your own controls:
 - **`emptyRecord`, `primaryKeyField`, `selectFields`**: model-level helpers.
 - **`formOptions`, `formOf`, `formField`**: form options of fields and models; **`FormComponentsKey`**,
   **`useFormComponents`**: components form models name; **`ModelInputControl`** binds any Vuetify input to a field.
-- **`referencedModel`, `toResolver`, `useModels`, `ModelsKey`**: references between models.
+- **`referencedModel`, `toResolver`, `useModels`, `ModelsKey`**: references between models; **`foreignKeyOf`**,
+  **`ReferencesKey`**, **`useReferences`**: the records foreign keys refer to.
 - **`filterRows`, `sortRows`, `listQuery`, `listSortOptions`, `listFilterOptions`, `sortLabel`, `filterLabel`**: sorting
   and filtering of lists; **`ListTexts`**, **`defaultListTexts`**, **`resolveListTexts`**, **`ListTextsKey`**,
   **`useListTexts`**: their texts.
