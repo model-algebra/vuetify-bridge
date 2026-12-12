@@ -139,6 +139,10 @@ function compare(left: unknown, op: Op, right: unknown): boolean {
 }
 
 function keeps(option: FilterOption, row: Row, value: unknown, fns: ListFunctions): boolean {
+    if (option.search !== undefined) {
+        const text = String(value).toLocaleLowerCase();
+        return option.search.some(f => row[f] !== null && row[f] !== undefined && String(row[f]).toLocaleLowerCase().includes(text));
+    }
     const argument = option.input === 'value' ? [value] : [];
     if (option.predicate !== undefined) {
         const args = option.scope === 'field' ? [row[option.field!], row, ...argument] : [row, ...argument];

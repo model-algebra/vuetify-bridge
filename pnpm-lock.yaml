@@ -10,7 +10,7 @@ importers:
     dependencies:
       model-algebra-common:
         specifier: github:model-algebra/common-typescript
-        version: https://codeload.github.com/model-algebra/common-typescript/tar.gz/ddbd240ae6d9b966f8f5947e53e3c6e24f2e207a
+        version: https://codeload.github.com/model-algebra/common-typescript/tar.gz/8274b1cc2c6e62a5d339f9d752ca3ee10e1d5f7b
     devDependencies:
       '@eslint/js':
         specifier: ^10.0.1
@@ -1424,8 +1424,8 @@ packages:
     resolution: {integrity: sha512-qOOzS1cBTWYF4BH8fVePDBOO9iptMnGUEZwNc/cMWnTV2nVLZ7VoNWEPHkYczZA0pdoA7dl6e7FL659nX9S2aw==}
     engines: {node: '>=16 || 14 >=14.17'}
 
-  model-algebra-common@https://codeload.github.com/model-algebra/common-typescript/tar.gz/ddbd240ae6d9b966f8f5947e53e3c6e24f2e207a:
-    resolution: {tarball: https://codeload.github.com/model-algebra/common-typescript/tar.gz/ddbd240ae6d9b966f8f5947e53e3c6e24f2e207a}
+  model-algebra-common@https://codeload.github.com/model-algebra/common-typescript/tar.gz/8274b1cc2c6e62a5d339f9d752ca3ee10e1d5f7b:
+    resolution: {tarball: https://codeload.github.com/model-algebra/common-typescript/tar.gz/8274b1cc2c6e62a5d339f9d752ca3ee10e1d5f7b}
     version: 0.1.0
 
   model-algebra-typescript@https://codeload.github.com/model-algebra/model-algebra-typescript/tar.gz/d8a8d2a7c7cc696099f8e031ccc5c8f8dfb3e774:
@@ -3295,12 +3295,12 @@ snapshots:
 
   minipass@7.1.2: {}
 
-  model-algebra-common@https://codeload.github.com/model-algebra/common-typescript/tar.gz/ddbd240ae6d9b966f8f5947e53e3c6e24f2e207a: {}
+  model-algebra-common@https://codeload.github.com/model-algebra/common-typescript/tar.gz/8274b1cc2c6e62a5d339f9d752ca3ee10e1d5f7b: {}
 
   model-algebra-typescript@https://codeload.github.com/model-algebra/model-algebra-typescript/tar.gz/d8a8d2a7c7cc696099f8e031ccc5c8f8dfb3e774:
     dependencies:
       ajv: 8.20.0
-      model-algebra-common: https://codeload.github.com/model-algebra/common-typescript/tar.gz/ddbd240ae6d9b966f8f5947e53e3c6e24f2e207a
+      model-algebra-common: https://codeload.github.com/model-algebra/common-typescript/tar.gz/8274b1cc2c6e62a5d339f9d752ca3ee10e1d5f7b
 
   ms@2.1.3: {}
 

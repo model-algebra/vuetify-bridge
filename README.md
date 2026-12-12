@@ -97,7 +97,7 @@ import { ReferencesKey, type ReferenceSource } from 'vuetify-bridge'
 
 const references: ReferenceSource = {
     // Records of key.ref matching the typed text; the first ones when the text is empty
-    search: async (key, text) => (await api.list(key.ref, { name: text, limit: 30 })).map(r => ({ value: r.id, title: r.name })),
+    search: async (key, text) => (await api.list(key.ref, { search: text, limit: 30 })).map(r => ({ value: r.id, title: r.name })),
     // The record with the value, to show its title; undefined if it can't be read
     get: async (key, value) => { const r = await api.get(key.ref, value); return r && { value: r.id, title: r.name } },
 }
@@ -108,6 +108,11 @@ With it, every field with a `foreignKey` constraint is chosen in a combobox (`Mo
 referenced records, searches them as the user types (after a `debounce` of 250 ms), stores the key and shows the
 title of the chosen record, or `#key` when `get` finds nothing. The same control is used for the filters of
 `ModelTable` that compare a foreign key with `=` or `!=`. Without a source, foreign keys are typed as values.
+
+Models built from model-schema models have what the source needs: a model with a `title` (or a field named `name`,
+`title`, `label`, …) takes the `search` filter, records whose title contains the text, which rest-bridge serves and
+openapi-bridge documents; `titleFields(model)` of model-algebra-common names the fields to show as the title, and
+`ModelSet.unsearchableReferences()` lists the foreign keys to models that have none.
 
 #### Values
 

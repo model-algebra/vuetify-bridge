@@ -26,6 +26,8 @@ export interface ModelLike {
     constraints?: TableConstraint[];
     sortings?: Record<string, SortKey[]>;
     filters?: Record<string, ModelFilter>;
+    /** Fields that name a record (model-schema); the model is searched by them with the search filter. */
+    title?: string[];
     /** How the model is shown in forms; from a form model united with the model. */
     form?: ModelFormOptions;
 }

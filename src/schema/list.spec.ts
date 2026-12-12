@@ -99,6 +99,15 @@ describe('filter fields', () => {
 });
 
 describe('filterRows', () => {
+    it('search the title fields for the text, ignoring case', () => {
+        const titled = { ...person, title: ['lastName', 'email'] };
+        expect(names(filterRows(titled, rows, { search: 'ADA' }))).toEqual(['Adams', 'adams']);
+        expect(names(filterRows(titled, rows, { search: 'y.z' }))).toEqual(['Brown']);
+        expect(names(filterRows(titled, rows, { search: '' }))).toEqual(['smith', 'Adams', 'Brown', 'adams']);
+        expect(listFilterOptions(person).some(o => o.name === 'search')).toBe(false);
+        expect(filterLabel(titled, listFilterOptions(titled).find(o => o.name === 'search')!)).toBe('Search');
+    });
+
     it.each([
         ['nothing', {}, ['smith', 'Adams', 'Brown', 'adams']],
         ['a value', { 'lastName.equals': 'Brown' }, ['Brown']],
