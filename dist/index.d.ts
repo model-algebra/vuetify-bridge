@@ -16,6 +16,8 @@ export { default as ModelTableFilters } from './components/ModelTableFilters.vue
 export { useFieldInput } from './composables/useFieldInput';
 export { useModels, ModelsKey } from './composables/useModels';
 export { useListTexts, ListTextsKey } from './composables/useListTexts';
+export { useEnumTitle, EnumTitlesKey } from './composables/useEnumTitles';
+export type { EnumTitle } from './composables/useEnumTitles';
 export { useFormFields } from './composables/useFormFields';
 export { useReferences, ReferencesKey } from './composables/useReferences';
 export type { ReferenceItem, ReferenceSource } from './composables/useReferences';

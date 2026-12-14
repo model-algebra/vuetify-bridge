@@ -374,6 +374,15 @@ app.provide(ListTextsKey, {
 `name(name)` turns a name the model gives into words: of a definition or predicate, shown after a colon in lower
 case; of a sort order or filter of the model, shown capitalized.
 
+Selects of enum values, in forms and in the filter bar, show the values themselves. Give every form and table of the
+app their titles with `EnumTitlesKey`: a function of the value (and the field), called again when the reactive state
+it reads, such as the language, changes.
+
+```ts
+import { EnumTitlesKey } from 'vuetify-bridge'
+app.provide(EnumTitlesKey, value => t(`enum.${value}`))
+```
+
 Cells are formatted by type: numbers and dates by locale, `DECIMAL` with its scale, booleans as Yes/No, and JSON and
 nested records shortened. Override a cell with `#item.<name>="{ item, value, field, formatted }"`. All other `VDataTable` slots
 (`no-data`, `top`, headers…) are passed through.
@@ -396,7 +405,7 @@ The logic behind the components is exported for use in your own controls:
   **`ReferencesKey`**, **`useReferences`**: the records foreign keys refer to.
 - **`filterRows`, `sortRows`, `listQuery`, `listSortOptions`, `listFilterOptions`, `sortLabel`, `filterLabel`**: sorting
   and filtering of lists; **`ListTexts`**, **`defaultListTexts`**, **`resolveListTexts`**, **`ListTextsKey`**,
-  **`useListTexts`**: their texts.
+  **`useListTexts`**: their texts; **`EnumTitlesKey`**, **`useEnumTitle`**, **`EnumTitle`**: titles of enum values.
 
 ## Development
 

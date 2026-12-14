@@ -2,6 +2,8 @@ import { fireEvent, render, screen, waitFor } from '@testing-library/vue'
 import { allTypesJson, eventModel, field } from '../../test/models'
 import ModelField from './ModelField.vue'
 import { ReferencesKey, type ReferenceSource } from '../../composables/useReferences'
+import { EnumTitlesKey } from '../../composables/useEnumTitles'
+import { ref } from 'vue'
 import type { FieldLike } from '../../schema'
 
 function renderField(f: FieldLike, modelValue: unknown = null, props: Record<string, unknown> = {}) {
@@ -83,6 +85,21 @@ describe('ModelField', () => {
         await fireEvent.mouseDown(screen.getByLabelText('Status'))
         await fireEvent.click(await screen.findByText('PUBLISHED'))
         expect(lastValue(emitted())).toBe('PUBLISHED')
+    })
+
+    test('shows enum values by the titles the app provides, and follows their changes', async () => {
+        const language = ref('en')
+        const titles: Record<string, Record<string, string>> = { en: { PUBLISHED: 'Published' }, uk: { PUBLISHED: 'Опубліковано' } }
+        const { emitted } = render(ModelField, {
+            props: { field: field(eventModel, 'status'), modelValue: null },
+            global: { provide: { [EnumTitlesKey as symbol]: (value: string) => titles[language.value][value] ?? value } },
+        })
+        await fireEvent.mouseDown(screen.getByLabelText('Status'))
+        await fireEvent.click(await screen.findByText('Published'))
+        expect(lastValue(emitted())).toBe('PUBLISHED')
+        expect(screen.queryByText('PUBLISHED')).not.toBeInTheDocument()
+        language.value = 'uk'
+        expect((await screen.findAllByText('Опубліковано')).length).toBeGreaterThan(0)
     })
 
     test('shows unsupported types read-only', () => {
