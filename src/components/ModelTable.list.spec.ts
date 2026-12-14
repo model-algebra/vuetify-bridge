@@ -26,19 +26,20 @@ const people = [
 const functions = { lower: (v: unknown) => String(v).toLowerCase() }
 const predicates = { startsWith: (v: unknown, _row: unknown, arg: unknown) => String(v).toLowerCase().startsWith(String(arg).toLowerCase()) }
 
-/** A person whose name has an unnamed sort definition and a named one, and a code that sorts one way only. */
+/** A person whose name has an unnamed sort definition and a named one, a code that sorts one way only, and a score sorted descending first. */
 const namedPerson: ModelLike = {
     metadata: { name: 'NamedPerson' },
     fields: [
         { name: 'id', type: 'INT32', primaryKey: true } as any,
         { name: 'name', type: 'STRING', sortable: { caseless: { function: 'lower' }, '': {} } },
         { name: 'code', type: 'STRING', sortable: { direction: 'asc' } },
+        { name: 'score', type: 'INT32', sortable: { firstDirection: 'desc' } },
     ],
 }
 
 const namedPeople = [
-    { id: 1, name: 'Adams', code: 'b' },
-    { id: 2, name: 'adams', code: 'a' },
+    { id: 1, name: 'Adams', code: 'b', score: 3 },
+    { id: 2, name: 'adams', code: 'a', score: 7 },
 ]
 
 function renderTable(props: Record<string, unknown> = {}) {
@@ -174,6 +175,27 @@ describe('ModelTable of a model with several sort definitions of a field', () =>
         expect(onSort).toHaveBeenLastCalledWith([{ key: 'code', order: 'asc' }])
         await fireEvent.click(screen.getByText('Code'))
         expect(onSort).toHaveBeenLastCalledWith([])
+    })
+
+    test('a column sorted descending first goes descending, ascending, then unsorted', async () => {
+        const onSort = vi.fn()
+        renderNamedTable({ 'onUpdate:sort': onSort })
+        await fireEvent.click(screen.getByText('Score'))
+        expect(onSort).toHaveBeenLastCalledWith([{ key: 'score', order: 'desc' }])
+        expect(names()).toEqual(['adams', 'Adams'])
+        await fireEvent.click(screen.getByText('Score'))
+        expect(onSort).toHaveBeenLastCalledWith([{ key: 'score', order: 'asc' }])
+        expect(names()).toEqual(['Adams', 'adams'])
+        await fireEvent.click(screen.getByText('Score'))
+        expect(onSort).toHaveBeenLastCalledWith([])
+    })
+
+    test('clicking another column sorts by it alone', async () => {
+        const onSort = vi.fn()
+        renderNamedTable({ 'onUpdate:sort': onSort })
+        await fireEvent.click(screen.getByText('Score'))
+        await fireEvent.click(screen.getByText('Name'))
+        expect(onSort).toHaveBeenLastCalledWith([{ key: 'name', order: 'asc' }])
     })
 
     test('shows the column of a sort order as sorted', () => {

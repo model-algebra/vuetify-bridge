@@ -87,14 +87,15 @@ const headers = computed(() => columns.value.map(field => {
 /** The order a click on a column gives: the first the model allows, then the other one, then no order at all. */
 function nextOrder(option: SortOption, previous?: 'asc' | 'desc'): 'asc' | 'desc' | undefined {
     if (previous === undefined) return option.directions[0]
-    const other = previous === 'asc' ? 'desc' : 'asc'
-    return option.directions.includes(other) ? other : undefined
+    return previous === option.directions[0] ? option.directions[1] : undefined
 }
 
 /**
  * The sort order of the table, as the data table shows it: the columns that are sorted.
- * A click on a column sorts it by the most relevant definition of its field, in the direction the model allows; the
- * next click reverses the direction, and the one after that leaves the column unsorted.
+ * A click on a column sorts it by the most relevant definition of its field, in the direction the model gives first
+ * (firstDirection); the next click reverses the direction, and the one after that leaves the column unsorted.
+ * The data table only says which column changed, in its own order (ascending first): the clicked column is the one
+ * it added, changed or, when it added none, took away.
  */
 const sortBy = computed({
     get: () => sort.value.map(item => {
@@ -102,13 +103,25 @@ const sortBy = computed({
         return field !== undefined && columnNames.value.has(field) ? { key: field, order: item.order } : item
     }),
     set: (items: SortItem[]) => {
-        sort.value = items.flatMap(item => {
+        const before = sortBy.value
+        const previousOf = (key: string) => sort.value.find(one => sortOptionOf(props.model, one.key)?.field === key)
+        const next = items.flatMap(item => {
             const option = columnSortOption(item.key)
             if (option === undefined) return [item]
-            const previous = sort.value.find(one => sortOptionOf(props.model, one.key)?.field === item.key)
+            const previous = previousOf(item.key)
+            // Columns the data table did not touch keep their order
+            if (previous !== undefined && before.some(one => one.key === item.key && one.order === item.order)) return [previous]
             const order = nextOrder(option, previous?.order)
             return order === undefined ? [] : [{ key: item.key, order }]
         })
+        // A column the data table took away, without adding another: its turn to the other direction, if any
+        if (!items.some(item => !before.some(one => one.key === item.key)))
+            for (const removed of before.filter(one => !items.some(item => item.key === one.key))) {
+                const option = columnSortOption(removed.key)
+                const order = option !== undefined ? nextOrder(option, previousOf(removed.key)?.order) : undefined
+                if (order !== undefined) next.push({ key: removed.key, order })
+            }
+        sort.value = next
     },
 })
 
