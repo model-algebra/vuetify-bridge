@@ -7,6 +7,7 @@ Vue 3 components that wrap Vuetify components and are driven by
 - **`ModelField`**: an input control for one field of a model, bound to a value with `v-model`
 - **`ModelForm`**: a form for a record of a model
 - **`ModelTable`**: a data table of records of a model, sorted and filtered as the model declares
+- **`TreeSelect`**: a choice of any items of a tree, quick with hundreds of them; it needs no model
 
 Labels, input types, validation rules and value formatting all come from the field types and constraints of the model.
 
@@ -387,6 +388,30 @@ Cells are formatted by type: numbers and dates by locale, `DECIMAL` with its sca
 nested records shortened. Override a cell with `#item.<name>="{ item, value, field, formatted }"`. All other `VDataTable` slots
 (`no-data`, `top`, headers…) are passed through.
 
+### TreeSelect
+
+A button with a menu in which any items of a tree are checked, with a search. It is a light replacement of `VTreeview`
+for trees of hundreds of items: only the rows of open branches are made. Selecting an item does not select the items
+under it.
+
+```vue
+<TreeSelect v-model="cityIds" v-model:open="menu" :items="places" label="City" prepend-icon="mdi-city" />
+<!-- places: [{ value: 1, title: 'Sumy oblast', count: 3 }, { value: 2, title: 'Sumy', parent: 1, count: 2 }] -->
+```
+
+| Prop | Type | Description |
+|------|------|-------------|
+| `v-model` | `(string \| number)[]` | Values of the selected items. |
+| `v-model:open` | `boolean` | Whether the menu is open, e.g. to load the items when it opens. |
+| `items` | `TreeItem[]` | `{ value, title, parent?, count? }` in a flat list, in the order to show. An item whose parent is not listed is a root. |
+| `label` | `string` | Text of the button; a single selected item is named instead, several are counted. |
+| `titles` | `Map` | Titles of selected values that may be missing in `items`; those are listed apart. |
+| `loading`, `error` | `boolean`, `string` | A progress line, and a message above the tree. |
+| `texts` | `Partial<TreeTexts>` | Texts in another language. |
+
+Other attributes are passed on to the button. A tree of up to 40 items is opened whole at first, a larger one down to
+the selected items.
+
 ### Helpers
 
 The logic behind the components is exported for use in your own controls:
@@ -406,6 +431,8 @@ The logic behind the components is exported for use in your own controls:
 - **`filterRows`, `sortRows`, `listQuery`, `listSortOptions`, `listFilterOptions`, `sortLabel`, `filterLabel`**: sorting
   and filtering of lists; **`ListTexts`**, **`defaultListTexts`**, **`resolveListTexts`**, **`ListTextsKey`**,
   **`useListTexts`**: their texts; **`EnumTitlesKey`**, **`useEnumTitle`**, **`EnumTitle`**: titles of enum values.
+- **`buildTree`, `visibleRows`, `initiallyOpened`**: the tree of a flat list of items, and its rows to show;
+  **`TreeTexts`**, **`defaultTreeTexts`**: texts of `TreeSelect`.
 
 ## Development
 

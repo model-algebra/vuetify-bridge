@@ -13,6 +13,7 @@ export { default as ModelFormField } from './components/ModelFormField';
 export { default as ModelInputControl } from './components/fields/ModelInputControl.vue';
 export { default as ModelTable } from './components/ModelTable.vue';
 export { default as ModelTableFilters } from './components/ModelTableFilters.vue';
+export { default as TreeSelect } from './components/TreeSelect.vue';
 export { useFieldInput } from './composables/useFieldInput';
 export { useModels, ModelsKey } from './composables/useModels';
 export { useListTexts, ListTextsKey } from './composables/useListTexts';
