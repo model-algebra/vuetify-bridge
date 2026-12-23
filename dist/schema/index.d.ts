@@ -13,5 +13,5 @@ export { hasListOptions, listSortOptions, listFilterOptions, sortLabel, filterLa
 export type { SortItem, ListFunctions, ListTexts } from "./list";
 export { formOptions, formOf, formField } from "./form";
 export type { ComponentLike, FieldFormOptions, ModelFormOptions, FormRowProps } from "./form";
-export { buildTree, initiallyOpened, visibleRows, defaultTreeTexts } from "./tree";
+export { branchValues, buildTree, initiallyOpened, visibleRows, defaultTreeTexts } from "./tree";
 export type { TreeValue, TreeItem, TreeNode, TreeRow, TreeTexts } from "./tree";

@@ -90,6 +90,17 @@ describe('filter fields', () => {
         expect(filterField(model, options['>=']).constraints).toBeUndefined();
     });
 
+    it('chooses the record given to a predicate of a foreign key', () => {
+        const model = {
+            metadata: { name: 'Visit' },
+            fields: [{ name: 'cityId', type: 'INT64', constraints: { foreignKey: { ref: 'City', field: 'id' } },
+                filterable: { predicate: 'inPlace', argument: true } }],
+        } as ModelLike;
+        const [option] = listFilterOptions(model);
+        expect(option.name).toBe('cityId');
+        expect(filterField(model, option).constraints).toEqual({ foreignKey: { ref: 'City', field: 'id' } });
+    });
+
     it('are on when switched on or given a value', () => {
         const [equals] = listFilterOptions(person);
         const active = listFilterOptions(person).find(o => o.name === 'status.active')!;

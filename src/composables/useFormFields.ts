@@ -18,6 +18,11 @@ export function provideFormFields(fields: FormFields): void {
     provide(FormFieldsKey, fields);
 }
 
+/** The fields of the enclosing form, if any: controls are used outside of forms too, e.g. in filters. */
+export function useEnclosingFormFields(): FormFields | undefined {
+    return inject(FormFieldsKey, undefined);
+}
+
 /** The fields of the enclosing form; nested sub-forms have their own. */
 export function useFormFields(): FormFields {
     const fields = inject(FormFieldsKey, undefined);

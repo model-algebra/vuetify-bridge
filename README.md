@@ -108,7 +108,26 @@ app.provide(ReferencesKey, references)
 With it, every field with a `foreignKey` constraint is chosen in a combobox (`ModelReferenceField`): it lists the
 referenced records, searches them as the user types (after a `debounce` of 250 ms), stores the key and shows the
 title of the chosen record, or `#key` when `get` finds nothing. The same control is used for the filters of
-`ModelTable` that compare a foreign key with `=` or `!=`. Without a source, foreign keys are typed as values.
+`ModelTable` that compare a foreign key with `=` or `!=`, or give its value to a predicate. Without a source, foreign keys are typed as values.
+
+Records that form a hierarchy, such as places or categories, are chosen in a tree (`ModelTreeField`) when the source has
+a `tree` for their model. It is the default control of every foreign key to that model, the model's own reference to
+its parent included, in forms and filters:
+
+```ts
+    // The hierarchy of the records of key.ref; undefined to search them in a combobox
+    tree: key => key.ref !== 'City' ? undefined : {
+        parentField: 'parentId',
+        load: async () => (await api.all('City')).map(r => ({ value: r.id, title: r.name, parent: r.parentId })),
+    },
+```
+
+The app decides which models have one: a self-reference alone does not make a tree worth choosing in (a user's manager),
+and all the records are loaded when the tree is opened. In a form of the model itself, the record and those under it
+can't be chosen as its parent; the server should refuse such loops too. A filter gives only the chosen record: whether
+the records under it count too is up to the server, e.g. with a predicate of its own
+(`"filterable": { "predicate": "inPlace", "argument": true }`). The texts of the trees are `TreeTexts`: provide
+them with `TreeTextsKey`.
 
 Models built from model-schema models have what the source needs: a model with a `title` (or a field named `name`,
 `title`, `label`, …) takes the `search` filter, records whose title contains the text, which rest-bridge serves and
@@ -338,7 +357,7 @@ A model that declares `sortable` or `filterable` fields, `sortings` or `filters`
   click reverses the direction, and the one after that leaves the column unsorted. A column that sorts one way only
   is unsorted by the second click.
 - A filter bar above the table has a control for each filter: a field of the field's type (or of the argument's type)
-  for filters that take a value (a combobox of the referenced records for a foreign key compared with `=` or `!=`,
+  for filters that take a value (a choice of the referenced records for a foreign key compared with `=` or `!=` or given to a predicate,
   see [References](#references)), a date and an optional time for dates with times, a checkbox for filters that are only switched on. Its "Sort by" choice offers the
   sort orders of the model, the named definitions of fields other than the one their column sorts by, and sortable
   fields without columns. The column of a sort order is marked as sorted, whichever definition sorts it.
@@ -406,7 +425,7 @@ under it.
 |------|------|-------------|
 | `v-model` | `(string \| number)[]` | Values of the selected items. |
 | `v-model:open` | `boolean` | Whether the menu is open, e.g. to load the items when it opens. |
-| `items` | `TreeItem[]` | `{ value, title, parent?, count? }` in a flat list, in the order to show. An item whose parent is not listed is a root. |
+| `items` | `TreeItem[]` | `{ value, title, parent?, count?, disabled? }` in a flat list, in the order to show. An item whose parent is not listed is a root. |
 | `label` | `string` | Text of the button; a single selected item is named instead, several are counted. |
 | `titles` | `Map` | Titles of selected values that may be missing in `items`; those are listed apart. |
 | `loading`, `error` | `boolean`, `string` | A progress line, and a message above the tree. |
@@ -434,8 +453,8 @@ The logic behind the components is exported for use in your own controls:
 - **`filterRows`, `sortRows`, `listQuery`, `listSortOptions`, `listFilterOptions`, `sortLabel`, `filterLabel`**: sorting
   and filtering of lists; **`ListTexts`**, **`defaultListTexts`**, **`resolveListTexts`**, **`ListTextsKey`**,
   **`useListTexts`**: their texts; **`EnumTitlesKey`**, **`useEnumTitle`**, **`EnumTitle`**: titles of enum values.
-- **`buildTree`, `visibleRows`, `initiallyOpened`**: the tree of a flat list of items, and its rows to show;
-  **`TreeTexts`**, **`defaultTreeTexts`**: texts of `TreeSelect`.
+- **`buildTree`, `visibleRows`, `initiallyOpened`, `branchValues`**: the tree of a flat list of items, its rows to show,
+  and the values of a branch; **`TreeTexts`**, **`defaultTreeTexts`**, **`TreeTextsKey`**, **`useTreeTexts`**: texts of trees.
 
 ## Development
 

@@ -102,8 +102,9 @@ export function filterLabel(model: ModelLike, option: FilterOption, texts?: Part
 export function filterField(model: ModelLike, option: FilterOption, texts?: Partial<ListTexts>): FieldLike {
     const ofField = option.valueType === 'field' || option.valueType === undefined;
     const type = option.valueType === 'field' || option.valueType === undefined ? field(model, option.field!) : option.valueType;
-    // A foreign key compared for equality is chosen among the referenced records, as in forms
-    const key = ofField && (option.op === '=' || option.op === '!=') ? foreignKeyOf(field(model, option.field!)) : undefined;
+    // A foreign key compared for equality, or given to a predicate (e.g. records of a place and those under it), is
+    // chosen among the referenced records, as in forms
+    const key = ofField && (option.op === '=' || option.op === '!=' || option.predicate !== undefined) ? foreignKeyOf(field(model, option.field!)) : undefined;
     return {
         name: option.name,
         label: filterLabel(model, option, texts),

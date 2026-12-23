@@ -1,4 +1,4 @@
-import { type TreeItem, type TreeTexts, type TreeValue } from '../schema';
+import type { TreeItem, TreeTexts, TreeValue } from '../schema';
 declare const __VLS_export: <V extends TreeValue>(__VLS_props: NonNullable<Awaited<typeof __VLS_setup>>["props"], __VLS_ctx?: __VLS_PrettifyLocal<Pick<NonNullable<Awaited<typeof __VLS_setup>>, "attrs" | "emit" | "slots">>, __VLS_exposed?: NonNullable<Awaited<typeof __VLS_setup>>["expose"], __VLS_setup?: Promise<{
     props: import("vue").PublicProps & __VLS_PrettifyLocal<({
         /** The items in a flat list, each with the value of its parent. */
@@ -10,7 +10,7 @@ declare const __VLS_export: <V extends TreeValue>(__VLS_props: NonNullable<Await
         loading?: boolean;
         /** A message shown above the tree, e.g. why the items could not be loaded. */
         error?: string | null;
-        /** Overrides of the texts, e.g. in another language. */
+        /** Overrides of the texts, e.g. in another language; see TreeTextsKey for the whole app. */
         texts?: Partial<TreeTexts>;
     } & {
         modelValue: V[];

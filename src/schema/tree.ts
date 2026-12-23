@@ -14,6 +14,8 @@ export interface TreeItem<V extends TreeValue = TreeValue> {
     parent?: V | null;
     /** A number shown at the end of the row, e.g. of the records of the item. */
     count?: number;
+    /** Shown, but can't be chosen. */
+    disabled?: boolean;
 }
 
 /** An item with the items under it; leaves have no children. */
@@ -107,6 +109,20 @@ export function visibleRows<V extends TreeValue>(tree: TreeNode<V>[], opened: Re
     };
     for (const node of tree) walk(node, 0, false);
     return rows;
+}
+
+/** The item with the value and the items under it: those a record can't be moved under when it is the first one. */
+export function branchValues<V extends TreeValue>(tree: TreeNode<V>[], value: V): Set<V> {
+    const values = new Set<V>();
+    const walk = (nodes: TreeNode<V>[], inside: boolean) => {
+        for (const node of nodes) {
+            const own = inside || node.value === value;
+            if (own) values.add(node.value);
+            walk(node.children ?? [], own);
+        }
+    };
+    walk(tree, false);
+    return values;
 }
 
 /** Texts of a tree select. */

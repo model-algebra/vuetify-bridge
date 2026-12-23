@@ -1,4 +1,4 @@
-import { buildTree, initiallyOpened, visibleRows, type TreeItem } from './tree'
+import { branchValues, buildTree, initiallyOpened, visibleRows, type TreeItem } from './tree'
 
 const item = (value: number, title: string, parent: number | null, count = 1): TreeItem<number> => ({ value, title, parent, count })
 
@@ -67,5 +67,13 @@ describe('initiallyOpened', () => {
         expect(initiallyOpened(tree, new Set()).sort()).toEqual([1, 2, 4])
         expect(initiallyOpened(tree, new Set([3]), 4).sort()).toEqual([1, 2])
         expect(initiallyOpened(tree, new Set([1]), 4)).toEqual([])
+    })
+})
+
+describe('branchValues', () => {
+    it('gives an item and all under it', () => {
+        const tree = buildTree([item(1, 'A', null), item(2, 'B', 1), item(3, 'C', 2), item(4, 'D', 1)])
+        expect([...branchValues(tree, 2)]).toEqual([2, 3])
+        expect(branchValues(tree, 9).size).toBe(0)
     })
 })

@@ -1,6 +1,6 @@
 <script setup lang="ts">
-// Control for a model field, chosen by the kind of the field; foreign keys pick the referenced record when the app
-// provides where the records come from (ReferencesKey)
+// Control for a model field, chosen by the kind of the field; foreign keys pick the referenced record, in a tree
+// when the records form one, if the app provides where the records come from (ReferencesKey)
 import { computed, type Component } from 'vue'
 import { VTextField } from 'vuetify/components'
 import { useModels } from '../../composables/useModels'
@@ -16,6 +16,7 @@ import ModelReferenceField from './ModelReferenceField.vue'
 import ModelSelectField from './ModelSelectField.vue'
 import ModelTextField from './ModelTextField.vue'
 import ModelTextareaField from './ModelTextareaField.vue'
+import ModelTreeField from './ModelTreeField.vue'
 import type { FieldControlProps } from './types'
 
 const props = defineProps<FieldControlProps & {
@@ -54,7 +55,9 @@ const referenced = computed(() => {
     return name !== undefined ? resolve.value(name) : undefined
 })
 const control = computed(() => {
-    if (references !== undefined && foreignKeyOf(props.field) !== undefined) return ModelReferenceField
+    const key = foreignKeyOf(props.field)
+    if (references !== undefined && key !== undefined)
+        return references.tree?.(key) !== undefined ? ModelTreeField : ModelReferenceField
     if (kind.value === 'unsupported') return undefined
     if ((kind.value === 'object' || kind.value === 'objectList') && referenced.value === undefined)
         return ModelTextareaField

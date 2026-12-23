@@ -8,6 +8,8 @@ export interface TreeItem<V extends TreeValue = TreeValue> {
     parent?: V | null;
     /** A number shown at the end of the row, e.g. of the records of the item. */
     count?: number;
+    /** Shown, but can't be chosen. */
+    disabled?: boolean;
 }
 /** An item with the items under it; leaves have no children. */
 export interface TreeNode<V extends TreeValue = TreeValue> extends TreeItem<V> {
@@ -35,6 +37,8 @@ export declare function initiallyOpened<V extends TreeValue>(tree: TreeNode<V>[]
  * contain it and the items above them, which are opened; under a found item its items show when it is opened.
  */
 export declare function visibleRows<V extends TreeValue>(tree: TreeNode<V>[], opened: ReadonlySet<V>, search?: string): TreeRow<V>[];
+/** The item with the value and the items under it: those a record can't be moved under when it is the first one. */
+export declare function branchValues<V extends TreeValue>(tree: TreeNode<V>[], value: V): Set<V>;
 /** Texts of a tree select. */
 export interface TreeTexts {
     search: string;

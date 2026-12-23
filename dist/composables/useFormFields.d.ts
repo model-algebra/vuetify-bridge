@@ -11,5 +11,7 @@ export interface FormFields {
     slots: Slots;
 }
 export declare function provideFormFields(fields: FormFields): void;
+/** The fields of the enclosing form, if any: controls are used outside of forms too, e.g. in filters. */
+export declare function useEnclosingFormFields(): FormFields | undefined;
 /** The fields of the enclosing form; nested sub-forms have their own. */
 export declare function useFormFields(): FormFields;
