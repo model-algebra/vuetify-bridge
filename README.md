@@ -339,7 +339,7 @@ A model that declares `sortable` or `filterable` fields, `sortings` or `filters`
   is unsorted by the second click.
 - A filter bar above the table has a control for each filter: a field of the field's type (or of the argument's type)
   for filters that take a value (a combobox of the referenced records for a foreign key compared with `=` or `!=`,
-  see [References](#references)), a checkbox for filters that are only switched on. Its "Sort by" choice offers the
+  see [References](#references)), a date and an optional time for dates with times, a checkbox for filters that are only switched on. Its "Sort by" choice offers the
   sort orders of the model, the named definitions of fields other than the one their column sorts by, and sortable
   fields without columns. The column of a sort order is marked as sorted, whichever definition sorts it.
 - Functions and predicates are looked up by name in the `functions` and `predicates` props:
@@ -355,6 +355,9 @@ as [openapi-bridge-typescript](https://github.com/model-algebra/openapi-bridge-t
 <!-- load({ limit: 10, offset: 20, sort: '-age,lastName.caseless', 'age.gte': 18, adults: true }) -->
 ```
 
+A filter by date and time whose time is left out gives the date alone (`'occurredAt.gte': '2026-12-20'`), and the server
+says which midnight that is. The table filtering `items` itself takes the midnight of the browser's time zone.
+
 Models without declarations keep the plain `VDataTable` behaviour. `ModelTableFilters` is the filter bar on its own.
 
 #### Texts
@@ -367,7 +370,7 @@ The filter bar is in English. Its texts, and the words made of the names of defi
 import { ListTextsKey } from 'vuetify-bridge'
 const names: Record<string, string> = { contains: 'містить', caseless: 'без регістру' }
 app.provide(ListTextsKey, {
-    sortBy: 'Сортувати', ascending: 'За зростанням', descending: 'За спаданням', clearFilters: 'Скинути фільтри',
+    sortBy: 'Сортувати', ascending: 'За зростанням', descending: 'За спаданням', clearFilters: 'Скинути фільтри', time: 'Час',
     name: name => names[name] ?? name,
 })
 ```

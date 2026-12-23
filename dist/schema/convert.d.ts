@@ -13,6 +13,8 @@ export type Parsed = {
     ok: false;
     error: 'number' | 'date' | 'json';
 };
+/** Whether the value is a date without a time, "2026-12-20", as filters by date and time may give it. */
+export declare function isDateAlone(value: unknown): value is string;
 export declare function isEmpty(value: unknown): boolean;
 /** Record value of the field to the value held by its Vuetify control; OBJECT values become JSON text. */
 export declare function toInput(field: FieldLike, value: unknown): unknown;

@@ -19,6 +19,8 @@ export interface ListTexts {
     ascending: string;
     descending: string;
     clearFilters: string;
+    /** The label of the time of a filter by date and time; it may be left out. */
+    time: string;
     /**
      * A name the model gives as words: of a definition or predicate after a colon ("Last name: caseless"), in lower
      * case; of a sort order or filter of the model ("By name", "Adults"), capitalized here.

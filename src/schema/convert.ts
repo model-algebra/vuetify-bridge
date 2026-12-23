@@ -24,6 +24,11 @@ function instant(value: unknown): Date | undefined {
     return undefined;
 }
 
+/** Whether the value is a date without a time, "2026-12-20", as filters by date and time may give it. */
+export function isDateAlone(value: unknown): value is string {
+    return typeof value === 'string' && /^\d{4}-\d\d-\d\d$/.test(value);
+}
+
 export function isEmpty(value: unknown): boolean {
     return value === null || value === undefined || value === '' || (Array.isArray(value) && value.length === 0);
 }

@@ -1,6 +1,6 @@
 import { filterOptions, sortOptions, type FilterOption, type Op, type SortOption } from "model-algebra-common";
-import { fieldLabel, foreignKeyOf, humanize, type FieldLike, type ModelLike } from "./field";
-import { isEmpty } from "./convert";
+import { fieldKind, fieldLabel, foreignKeyOf, humanize, type FieldLike, type ModelLike } from "./field";
+import { fromInput, isDateAlone, isEmpty } from "./convert";
 
 /*
  * Sorting and filtering of lists of records, as the model declares them (sortable and filterable fields, sortings and
@@ -38,6 +38,8 @@ export interface ListTexts {
     ascending: string;
     descending: string;
     clearFilters: string;
+    /** The label of the time of a filter by date and time; it may be left out. */
+    time: string;
     /**
      * A name the model gives as words: of a definition or predicate after a colon ("Last name: caseless"), in lower
      * case; of a sort order or filter of the model ("By name", "Adults"), capitalized here.
@@ -50,6 +52,7 @@ export const defaultListTexts: ListTexts = {
     ascending: 'Ascending',
     descending: 'Descending',
     clearFilters: 'Clear filters',
+    time: 'Time',
     name: words,
 };
 
@@ -154,10 +157,21 @@ function keeps(option: FilterOption, row: Row, value: unknown, fns: ListFunction
     return compare(subject, option.op!, other);
 }
 
+/** The value of a filter as rows are compared with it: a date without a time is its midnight, in local time. */
+function filterValue(model: ModelLike, option: FilterOption, value: unknown): unknown {
+    if (option.input !== 'value' || option.search !== undefined || !isDateAlone(value)) return value;
+    const field = filterField(model, option);
+    if (fieldKind(field) !== 'datetime') return value;
+    const parsed = fromInput(field, `${value}T00:00:00`);
+    return parsed.ok ? parsed.value : value;
+}
+
 /** The rows the filters that are on keep. */
 export function filterRows<T extends Row>(model: ModelLike, rows: T[], filters: Record<string, unknown>, fns: ListFunctions = {}): T[] {
     const on = listFilterOptions(model).filter(option => isFilterOn(option, filters[option.name]));
-    return on.length === 0 ? rows : rows.filter(row => on.every(option => keeps(option, row, filters[option.name], fns)));
+    if (on.length === 0) return rows;
+    const values = on.map(option => filterValue(model, option, filters[option.name]));
+    return rows.filter(row => on.every((option, i) => keeps(option, row, values[i], fns)));
 }
 
 /**

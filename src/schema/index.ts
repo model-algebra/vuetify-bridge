@@ -3,7 +3,7 @@ export {
     selectFields, primaryKeyField, emptyRecord, INTEGER_RANGES,
 } from "./field";
 export type { FieldLike, ForeignKey, ModelLike, FieldKind, FormMode } from "./field";
-export { toInput, fromInput, isEmpty } from "./convert";
+export { toInput, fromInput, isEmpty, isDateAlone } from "./convert";
 export type { Parsed } from "./convert";
 export { fieldRules, inputRules, recordErrors } from "./rules";
 export type { FieldRule } from "./rules";

@@ -3,8 +3,9 @@
 import { computed } from 'vue'
 import type { FilterOption, SortOption } from 'model-algebra-common'
 import { VBtn, VCheckbox, VSelect } from 'vuetify/components'
+import ModelDateTimeFilter from './ModelDateTimeFilter.vue'
 import ModelField from './fields/ModelField.vue'
-import { filterField, filterLabel, isFilterOn, sortLabel, type ListTexts, type ModelLike, type SortItem } from '../schema'
+import { fieldKind, filterField, filterLabel, isFilterOn, sortLabel, type ListTexts, type ModelLike, type SortItem } from '../schema'
 import { useListTexts } from '../composables/useListTexts'
 
 const props = defineProps<{
@@ -22,6 +23,7 @@ const filters = defineModel<Record<string, unknown>>('filters', { required: true
 const sort = defineModel<SortItem[]>('sort', { required: true })
 
 const valueOptions = computed(() => props.filterOptions.filter(option => option.input === 'value'))
+const isDateTime = (option: FilterOption) => fieldKind(filterField(props.model, option)) === 'datetime'
 const switchOptions = computed(() => props.filterOptions.filter(option => option.input === 'switch'))
 const anyOn = computed(() => props.filterOptions.some(option => isFilterOn(option, filters.value[option.name])))
 
@@ -49,18 +51,31 @@ function reverse() {
 
 <template>
     <div class="model-table-filters d-flex flex-wrap align-center ga-3">
-        <ModelField
-            v-for="option in valueOptions"
-            :key="option.name"
-            :field="filterField(model, option, texts)"
-            :model-value="filters[option.name] ?? null"
-            class="model-table-filter"
-            density="compact"
-            variant="outlined"
-            hide-details
-            clearable
-            @update:model-value="set(option.name, $event)"
-        />
+        <template v-for="option in valueOptions" :key="option.name">
+            <ModelDateTimeFilter
+                v-if="isDateTime(option)"
+                :field="filterField(model, option, texts)"
+                :time-label="texts.time"
+                :model-value="filters[option.name] ?? null"
+                class="model-table-filter model-table-filter-wide"
+                density="compact"
+                variant="outlined"
+                hide-details
+                clearable
+                @update:model-value="set(option.name, $event)"
+            />
+            <ModelField
+                v-else
+                :field="filterField(model, option, texts)"
+                :model-value="filters[option.name] ?? null"
+                class="model-table-filter"
+                density="compact"
+                variant="outlined"
+                hide-details
+                clearable
+                @update:model-value="set(option.name, $event)"
+            />
+        </template>
         <VCheckbox
             v-for="option in switchOptions"
             :key="option.name"
@@ -100,5 +115,9 @@ function reverse() {
 .model-table-filter {
     flex: 0 1 220px;
     min-width: 160px;
+}
+.model-table-filter-wide {
+    flex-basis: 310px;
+    min-width: 290px;
 }
 </style>
