@@ -81,7 +81,7 @@ The control is chosen by field type:
 | `DATE`, `TIME`, `DATETIME`, `TIMESTAMP`, `TIMESTAMP_TZ` | native `date`, `time` and `datetime-local` inputs |
 | `OBJECT` | nested sub-form, see [Nested records](#nested-records) |
 | `ARRAY` of `OBJECT` | list of sub-forms |
-| `RANGE` | one field with two inputs, for the first and the last value |
+| `RANGE` | one field with two inputs, for the first and the last value, aligned to the right; the CSS variable `--model-range-align` (e.g. `start`) changes that |
 | `JSON`, `UNION`, other `ARRAY`s | JSON textarea |
 | `BYTES` | read-only |
 | a field with a `foreignKey` constraint, when the app provides `ReferencesKey` | combobox of the referenced records, see [References](#references) |

@@ -118,5 +118,6 @@ const isPlain = computed(() => ['plain', 'underlined'].includes(propsFor(VField 
 .model-range-inputs input {
     flex: 1 1 0;
     min-width: 0;
+    text-align: var(--model-range-align, end);
 }
 </style>

@@ -1146,7 +1146,7 @@ const Kt = (e) => ({ type: on[B(e)] ?? "text", step: rn(e) }), un = ["aria-label
   for (const [n, s] of t)
     l[n] = s;
   return l;
-}, fn = /* @__PURE__ */ ue(mn, [["__scopeId", "data-v-d6127fe3"]]), vn = /* @__PURE__ */ j({
+}, fn = /* @__PURE__ */ ue(mn, [["__scopeId", "data-v-c51d9c93"]]), vn = /* @__PURE__ */ j({
   __name: "ModelReferenceField",
   props: /* @__PURE__ */ L({
     field: {},
