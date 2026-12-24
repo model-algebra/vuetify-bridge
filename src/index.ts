@@ -4,6 +4,7 @@ export { default as ModelTextareaField } from './components/fields/ModelTextarea
 export { default as ModelBooleanField } from './components/fields/ModelBooleanField.vue';
 export { default as ModelSelectField } from './components/fields/ModelSelectField.vue';
 export { default as ModelObjectField } from './components/fields/ModelObjectField.vue';
+export { default as ModelRangeField } from './components/fields/ModelRangeField.vue';
 export { default as ModelObjectListField } from './components/fields/ModelObjectListField.vue';
 export { default as ModelTreeField } from './components/fields/ModelTreeField.vue';
 export { default as ModelReferenceField } from './components/fields/ModelReferenceField.vue';

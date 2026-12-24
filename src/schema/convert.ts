@@ -62,6 +62,7 @@ export function toInput(field: FieldLike, value: unknown): unknown {
         case 'json':
         case 'object':
         case 'objectList':
+        case 'range':
             return JSON.stringify(value, null, 2);
         default:
             return String(value);
@@ -91,6 +92,7 @@ export function fromInput(field: FieldLike, input: unknown): Parsed {
         case 'json':
         case 'object':
         case 'objectList':
+        case 'range':
             try {
                 return { ok: true, value: JSON.parse(String(input)) };
             } catch {

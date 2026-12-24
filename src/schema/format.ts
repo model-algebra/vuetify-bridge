@@ -1,4 +1,4 @@
-import { fieldKind, type FieldLike } from "./field";
+import { fieldKind, rangeBound, type FieldLike } from "./field";
 
 const JSON_PREVIEW_LENGTH = 60;
 
@@ -40,6 +40,10 @@ export function formatValue(field: FieldLike, value: unknown, locale?: string): 
         case 'objectList': {
             const text = JSON.stringify(value);
             return text.length > JSON_PREVIEW_LENGTH ? `${text.slice(0, JSON_PREVIEW_LENGTH - 1)}…` : text;
+        }
+        case 'range': {
+            const { min, max } = value as { min: unknown, max: unknown };
+            return `${formatValue(rangeBound(field, 'min'), min, locale)} – ${formatValue(rangeBound(field, 'max'), max, locale)}`;
         }
         case 'unsupported':
             return value instanceof Uint8Array ? `${value.length} bytes` : String(value);

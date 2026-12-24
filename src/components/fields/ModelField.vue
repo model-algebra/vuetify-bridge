@@ -12,6 +12,7 @@ import {
 import ModelBooleanField from './ModelBooleanField.vue'
 import ModelObjectField from './ModelObjectField.vue'
 import ModelObjectListField from './ModelObjectListField.vue'
+import ModelRangeField from './ModelRangeField.vue'
 import ModelReferenceField from './ModelReferenceField.vue'
 import ModelSelectField from './ModelSelectField.vue'
 import ModelTextField from './ModelTextField.vue'
@@ -42,6 +43,7 @@ const CONTROLS: Record<Exclude<FieldKind, 'unsupported'>, Component> = {
     tags: ModelSelectField,
     object: ModelObjectField,
     objectList: ModelObjectListField,
+    range: ModelRangeField,
 }
 
 const resolve = useModels(() => props.models)

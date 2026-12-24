@@ -1,6 +1,6 @@
 import type { Rule } from "model-algebra-common";
 import {
-    INTEGER_RANGES, enumValues, fieldConstraints, fieldKind, fieldLabel, isRequired,
+    INTEGER_RANGES, enumValues, fieldConstraints, fieldKind, fieldLabel, isRequired, rangeBound,
     type FieldLike, type ModelLike,
 } from "./field";
 import { fromInput, isEmpty } from "./convert";
@@ -20,6 +20,14 @@ function decimalPlaces(value: number): number {
 
 const isValidDate = (value: unknown) =>
     value instanceof Date ? !Number.isNaN(value.getTime()) : !Number.isNaN(new Date(String(value)).getTime());
+
+/** Bounds of a RANGE as values that compare in their order. */
+function orderedBound(type: string, value: unknown): unknown {
+    if (value instanceof Date) return value.getTime();
+    // "10:30" and "10:30:00" are the same time
+    if (type === 'TIME') return String(value).padEnd(8, ':00');
+    return typeof value === 'number' ? value : new Date(String(value)).getTime();
+}
 
 /**
  * Checks of a record value of the field, from its type, parameters and constraints.
@@ -72,6 +80,15 @@ export function fieldRules(field: FieldLike, overrides?: Partial<ValidationMessa
 
     if (kind === 'date' || kind === 'datetime')
         check(isValidDate, messages.date(label));
+
+    if (kind === 'range') {
+        const bounds = (['min', 'max'] as const).map(bound => ({ bound, rules: fieldRules(rangeBound(field, bound), overrides) }));
+        check(value => !isEmpty(value.min) && !isEmpty(value.max), messages.rangeBounds(label));
+        for (const { bound, rules } of bounds)
+            checks.push(value => rules.map(rule => rule((value as any)[bound])).find(result => result !== true) ?? true);
+        const type: string = params.items.type;
+        check(value => (orderedBound(type, value.min) as any) <= (orderedBound(type, value.max) as any), messages.rangeOrder(label));
+    }
 
     const required = isRequired(field);
     return [value => {

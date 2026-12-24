@@ -52,7 +52,7 @@ const errors = computed(() => recordErrors(props.model, record.value, props.mess
 const checkRules = [() => errors.value.length === 0 || errors.value[0]]
 
 // Short values share a row on wider screens, text and structured values take the whole row
-const WIDE_KINDS = new Set(['longText', 'json', 'tags', 'multiEnum', 'object', 'objectList'])
+const WIDE_KINDS = new Set(['longText', 'json', 'tags', 'multiEnum', 'object', 'objectList', 'range'])
 const columns = (field: FieldLike) => formOptions(field).cols ?? (WIDE_KINDS.has(fieldKind(field)) ? 12 : 6)
 
 function update(name: string, value: unknown) {

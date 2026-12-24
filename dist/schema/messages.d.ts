@@ -14,6 +14,10 @@ export interface ValidationMessages {
     duration(label: string): string;
     date(label: string): string;
     json(label: string): string;
+    /** Only one bound of a RANGE is given. */
+    rangeBounds(label: string): string;
+    /** The first bound of a RANGE is greater than the last. */
+    rangeOrder(label: string): string;
     /** A table-level check rule; `other` is the label of the other field or the literal value. */
     check(label: string, op: Rule['op'], other: string): string;
 }

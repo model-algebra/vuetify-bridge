@@ -33,7 +33,7 @@ export interface ModelLike {
     form?: ModelFormOptions;
 }
 /** The kind of control used to edit a field and of formatting used to show it. */
-export type FieldKind = 'integer' | 'number' | 'text' | 'longText' | 'boolean' | 'enum' | 'multiEnum' | 'tags' | 'date' | 'time' | 'datetime' | 'json' | 'object' | 'objectList' | 'unsupported';
+export type FieldKind = 'integer' | 'number' | 'text' | 'longText' | 'boolean' | 'enum' | 'multiEnum' | 'tags' | 'date' | 'time' | 'datetime' | 'json' | 'object' | 'objectList' | 'range' | 'unsupported';
 /** How a record is edited: create shows no generated fields, view makes every field read-only. */
 export type FormMode = 'create' | 'edit' | 'view';
 export declare const INTEGER_RANGES: Map<string, [number, number] | undefined>;
@@ -50,6 +50,8 @@ export interface ForeignKey {
 }
 /** The foreign key of the field, from its foreignKey constraint, if it has one. */
 export declare function foreignKeyOf(field: FieldLike): ForeignKey | undefined;
+/** A bound of a RANGE field as a field of its own, to edit, check and show it like any other value of its type. */
+export declare function rangeBound(field: FieldLike, bound: 'min' | 'max'): FieldLike;
 /** Name of the model referenced by an OBJECT field or by the items of an ARRAY of OBJECT. */
 export declare function referencedModel(field: FieldLike): string | undefined;
 /** Label of the field: its label, or its name as words ("firstName" becomes "First name"). */

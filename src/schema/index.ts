@@ -1,5 +1,5 @@
 export {
-    fieldConstraints, fieldKind, foreignKeyOf, fieldLabel, humanize, enumValues, referencedModel, isRequired, isVisible, isEditable,
+    fieldConstraints, fieldKind, foreignKeyOf, fieldLabel, humanize, enumValues, referencedModel, rangeBound, isRequired, isVisible, isEditable,
     selectFields, primaryKeyField, emptyRecord, INTEGER_RANGES,
 } from "./field";
 export type { FieldLike, ForeignKey, ModelLike, FieldKind, FormMode } from "./field";

@@ -48,6 +48,7 @@ export type FieldKind =
     | 'json'
     | 'object'
     | 'objectList'
+    | 'range'
     | 'unsupported';
 
 /** How a record is edited: create shows no generated fields, view makes every field read-only. */
@@ -67,6 +68,8 @@ const FLOAT_TYPES = new Set(['number', 'FLOAT32', 'FLOAT64', 'DECIMAL']);
 const TEXT_TYPES = new Set(['string', 'STRING', 'UUID', 'DURATION']);
 const DATETIME_TYPES = new Set(['DATETIME', 'TIMESTAMP', 'TIMESTAMP_TZ']);
 const JSON_TYPES = new Set(['JSON', 'UNION', 'object', 'array']);
+
+const RANGE_ITEM_KINDS = new Set<FieldKind>(['integer', 'number', 'date', 'time', 'datetime']);
 
 /** Constraints of the field as a map, whichever form the field was given in. */
 export function fieldConstraints(field: FieldLike): Record<string, any> {
@@ -99,6 +102,10 @@ function scalarKind(descriptor: TypeDescriptor): FieldKind {
     if (DATETIME_TYPES.has(type)) return 'datetime';
     if (type === 'OBJECT') return 'object';
     if (JSON_TYPES.has(type)) return 'json';
+    if (type === 'RANGE') {
+        const items: TypeDescriptor | undefined = descriptor.parameters?.items;
+        return items !== undefined && RANGE_ITEM_KINDS.has(scalarKind(items)) ? 'range' : 'unsupported';
+    }
     return 'unsupported';
 }
 
@@ -127,6 +134,17 @@ export function foreignKeyOf(field: FieldLike): ForeignKey | undefined {
     const key = constraints.foreignKey ?? constraints.foreign_key;
     if (typeof key?.ref !== 'string') return undefined;
     return { ref: key.ref, field: typeof key.field === 'string' ? key.field : 'id' };
+}
+
+/** A bound of a RANGE field as a field of its own, to edit, check and show it like any other value of its type. */
+export function rangeBound(field: FieldLike, bound: 'min' | 'max'): FieldLike {
+    const items: TypeDescriptor = field.parameters!.items;
+    return {
+        name: `${field.name}.${bound}`,
+        label: `${fieldLabel(field)} ${bound === 'min' ? 'from' : 'to'}`,
+        type: items.type,
+        parameters: items.parameters,
+    };
 }
 
 /** Name of the model referenced by an OBJECT field or by the items of an ARRAY of OBJECT. */
