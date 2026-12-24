@@ -22,7 +22,7 @@ export interface FieldFormOptions {
     hint?: string;
     /** Not shown in the form. */
     hidden?: boolean;
-    /** Width on the 12-column grid of wider screens; 6, or 12 for long text and structured values, by default. */
+    /** Width on the 12-column grid of wider screens; 6, or 12 for long text, structured values and ranges of dates with times, by default. */
     cols?: number;
     /** Attributes of the control, e.g. { prefix: '$', variant: 'outlined' }. */
     props?: Record<string, unknown>;

@@ -81,7 +81,7 @@ The control is chosen by field type:
 | `DATE`, `TIME`, `DATETIME`, `TIMESTAMP`, `TIMESTAMP_TZ` | native `date`, `time` and `datetime-local` inputs |
 | `OBJECT` | nested sub-form, see [Nested records](#nested-records) |
 | `ARRAY` of `OBJECT` | list of sub-forms |
-| `RANGE` | two inputs, for the first and the last value |
+| `RANGE` | one field with two inputs, for the first and the last value |
 | `JSON`, `UNION`, other `ARRAY`s | JSON textarea |
 | `BYTES` | read-only |
 | a field with a `foreignKey` constraint, when the app provides `ReferencesKey` | combobox of the referenced records, see [References](#references) |
@@ -240,7 +240,7 @@ Options of a field (`form` of the field):
 |---|---|
 | `label`, `hint` | Instead of the label and description of the field. |
 | `hidden` | Not shown. |
-| `cols` | Width on the 12-column grid of wider screens; 6, or 12 for long text and structured values, by default. |
+| `cols` | Width on the 12-column grid of wider screens; 6, or 12 for long text, structured values and ranges of dates with times, by default. |
 | `props` | Attributes of the control, e.g. `{ prefix: '$', variant: 'outlined' }`. |
 | `control` | Replaces the control. |
 | `row` | Replaces the whole place of the field; gets the control as its default slot. |

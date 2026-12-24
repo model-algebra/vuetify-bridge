@@ -6,7 +6,7 @@ import { VAlert, VCol, VInput, VRow } from 'vuetify/components'
 import ModelFormField from './ModelFormField'
 import { provideFormFields } from '../composables/useFormFields'
 import {
-    fieldKind, formOf, formOptions, isVisible, recordErrors, selectFields,
+    fieldKind, formOf, formOptions, isVisible, rangeBound, recordErrors, selectFields,
     type FieldLike, type FormMode, type ModelLike, type ModelsOption, type ValidationMessages,
 } from '../schema'
 
@@ -52,8 +52,13 @@ const errors = computed(() => recordErrors(props.model, record.value, props.mess
 const checkRules = [() => errors.value.length === 0 || errors.value[0]]
 
 // Short values share a row on wider screens, text and structured values take the whole row
-const WIDE_KINDS = new Set(['longText', 'json', 'tags', 'multiEnum', 'object', 'objectList', 'range'])
-const columns = (field: FieldLike) => formOptions(field).cols ?? (WIDE_KINDS.has(fieldKind(field)) ? 12 : 6)
+const WIDE_KINDS = new Set(['longText', 'json', 'tags', 'multiEnum', 'object', 'objectList'])
+// Two dates with times don't fit into the width of one control
+const isWide = (field: FieldLike) => {
+    const kind = fieldKind(field)
+    return WIDE_KINDS.has(kind) || (kind === 'range' && fieldKind(rangeBound(field, 'min')) === 'datetime')
+}
+const columns = (field: FieldLike) => formOptions(field).cols ?? (isWide(field) ? 12 : 6)
 
 function update(name: string, value: unknown) {
     record.value = { ...record.value, [name]: value }

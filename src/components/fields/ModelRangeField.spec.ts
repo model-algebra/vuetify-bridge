@@ -1,5 +1,7 @@
 import { fireEvent, render, screen } from '@testing-library/vue'
 import { fieldKind, fieldRules, formatValue, type FieldLike } from '../../schema'
+import { createVuetify } from 'vuetify'
+import ModelFields from '../ModelFields.vue'
 import ModelField from './ModelField.vue'
 
 const range = (type: string, constraints = {}): FieldLike => ({ name: 'period', type: 'RANGE', parameters: { items: { type } }, constraints })
@@ -25,6 +27,36 @@ describe('RANGE fields', () => {
         await rerender({ modelValue: last() })
         await fireEvent.update(screen.getByLabelText('Period to'), '')
         expect(last()).toBeNull()
+    })
+
+    test('look like one field, with its label, attributes and the defaults of text fields', () => {
+        const { container } = render(ModelField, {
+            props: { field: range('INT32'), modelValue: null },
+            attrs: { density: 'compact' },
+            global: { plugins: [createVuetify({ defaults: { VTextField: { variant: 'outlined' } } })] },
+        })
+        expect(container.querySelectorAll('.v-field')).toHaveLength(1)
+        expect(container.querySelector('.v-field label')).toHaveTextContent(/^Period$/)
+        expect(container.querySelector('.v-field')).toHaveClass('v-field--variant-outlined')
+        expect(container.querySelector('.v-input')).toHaveClass('v-input--density-compact')
+    })
+
+    test('take the width of one control in forms, except dates with times', () => {
+        const width = (type: string) => {
+            const { container, unmount } = render(ModelFields, { props: { model: { fields: [range(type)] } as any, modelValue: {} } })
+            const classes = container.querySelector('.v-col-12')!.className
+            unmount()
+            return classes
+        }
+        expect(width('DATE')).toContain('v-col-md-6')
+        expect(width('DECIMAL')).toContain('v-col-md-6')
+        expect(width('TIMESTAMP_TZ')).toContain('v-col-md-12')
+    })
+
+    test('are not editable when readonly', () => {
+        render(ModelField, { props: { field: range('INT32'), modelValue: { min: 1, max: 5 }, readonly: true } })
+        expect(screen.getByLabelText('Period from')).toHaveAttribute('readonly')
+        expect(screen.getByLabelText('Period to')).toHaveAttribute('readonly')
     })
 
     test('show the value given', () => {
